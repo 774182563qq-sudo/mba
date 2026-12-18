@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>研习室 · MBA V5.1</title>
+<title>研习室 · MBA V5.2</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="研习室">
@@ -354,6 +354,12 @@ nav{gap:14px}nav button{font-size:.87rem}nav .ic{display:none}
 #reader5{width:96vw;max-width:96vw;height:93vh;max-height:95vh;padding:8px;margin:auto}#reader5 .pb{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding-bottom:6px}
 .row5{display:block;background:white;border-bottom:1px solid #ebeaf5;width:100%;padding:12px 8px;line-height:1.6;text-align:left;font-size:14px}.row5:hover{background:#f5f3ff}.ans5{display:flex;align-items:center;justify-content:space-between;margin:8px 0}.ans5 button,#ch5{background:#f3f2fe;padding:9px;border-radius:7px}.ans5 .on5{background:#604bce;color:white}.ans5 span{width:42px}
 @media(max-width:740px){.duo5{grid-template-columns:1fr}.box5{padding:14px}}
+</style><style>
+.times.planner{padding-block:18px}.times .timegrid{margin:8px 0 12px}.times .timegrid>div{padding:9px 14px}.times small{color:#605e79;font-size:13px}
+.times details{margin:6px 0 0;padding:0;border:0}.times details:not([open]){display:inline-block;margin-right:22px}.times summary,.planner .refs52 summary,.refs52 summary{font-size:13px;color:#635c87;font-weight:500;cursor:pointer;padding:5px 0}
+.flow52{display:grid;gap:16px;margin:14px 0}.flow52>.box5:last-child{background:#edf8f6}.eng52{min-width:0;padding:18px;background:#fff8f0;border-radius:18px}.flow52 .pk{font-size:15px;letter-spacing:0}.planner .refs52,.refs52{margin:0;padding:0;border:none}.refs52 .pb{font-size:13px;color:#655e80}
+@media(min-width:680px){.times .timegrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.eng52,.flow52 .box5{padding:12px}.flow52{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><div id="app"><p style="padding:36px;text-align:center">正在打开研习室… 若长时间停留，请检查浏览器是否启用了 JavaScript。</p></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <noscript>当前预览不支持交互。请将这份 HTML 保存到电脑，用 Chrome、Edge 或 Safari 打开。</noscript><script>
 (()=>{'use strict';
@@ -936,27 +942,28 @@ function add(st,key,sec){
  const p=ledger(st),v=p[key]||0,delta=Math.max(-v,sec)
  p[key]=v+delta;st.time[key[0]]=(st.time[key[0]]||0)+delta
 }
+const daySlots={m:'10:00–12:00',e:'14:00–16:00',l:'16:30–18:30'}
 function widget(){
  const dt=viewDay||d, st=db.history[dt]||{time:{}},p=ledger(st)
  const a=Object.entries(p).filter(x=>x[1]>0&&labels[x[0][0]]&&kinds.includes(x[0].slice(1))).sort((x,y)=>y[1]-x[1])
- return `<div class=ph><b>${dt===d?'今日':dateText(dt)}实计　${dur(total(st))}</b><span class=pk>${run?(paused?'暂停 · ':'计时中 · ')+fullName(run):'未计时'}</span></div>
- <div class=timegrid>${Object.keys(labels).map(c=>'<div><b>'+labels[c]+'</b>　'+dur(st.time[c]||0)+'</div>').join('')}</div>
- <p>${a.length?'用时最长　'+fullName(a[0][0])+'　'+dur(a[0][1]):'暂无记录。课表不自动计入时长。'}</p>
- ${a.map(([k,v])=>'<div class=tline><span>'+fullName(k)+'</span><i><em style="width:'+v/a[0][1]*100+'%"></em></i><span>'+dur(v)+'</span></div>').join('')}`
+ return [`<div class=ph><b>${dt===d?'今日':dateText(dt)}实计　${dur(total(st))}</b><span class=pk>${run?(paused?'暂停 · ':'计时中 · ')+fullName(run):'未计时'}</span></div>
+ <div class=timegrid>${Object.keys(labels).map(c=>'<div><b>'+labels[c]+'</b>　'+dur(st.time[c]||0)+'<small style="display:block">'+(new Date(dt+'T00:00:00Z').getUTCDay()===0?'周日复盘':daySlots[c])+'</small></div>').join('')}</div>`,
+ `<p>${a.length?'用时最长　'+fullName(a[0][0])+'　'+dur(a[0][1]):'暂无记录。课表不自动计入时长。'}</p>
+ ${a.map(([k,v])=>'<div class=tline><span>'+fullName(k)+'</span><i><em style="width:'+v/a[0][1]*100+'%"></em></i><span>'+dur(v)+'</span></div>').join('')}`]
 }
 function panel(){
  const dt=viewDay||d
  return `<section class="paper planner times"><div class=ph><h2>学习计时</h2><input type=date id=dt value="${dt}" max="${d}" aria-label="统计日期"></div>
- <div id=live>${widget()}</div>
+ <div id=live>${widget()[0]}</div>
  <div class=pb><select id=sub aria-label="科目">${Object.entries(labels).map(([c,x])=>'<option value='+c+'>'+x+'</option>').join('')}</select><select id=kind aria-label="活动">${kinds.map(x=>'<option>'+x+'</option>').join('')}</select>
  ${link('tim:start','开始 / 切换','btn primary')}${link('tim:pause','暂停 / 继续','btn outline')}${link('tim:stop','结束','btn outline')}</div>
- <details><summary>补录或扣减时长</summary><p>在上面选择统计日期、科目和活动，输入漏记的分钟数。负数扣减，不会低于零。请勿重复计算已计时部分。</p><div class=pb><input type=number id=adj min=-1440 max=1440 step=1 placeholder="分钟，如 15 或 -5" aria-label="调整分钟">${link('tim:add','确认调整','btn primary')}</div></details>
- <p>进入练习自动计时。词汇首次操作或填写句子笔记开始计时。讲解复盘和英语网课请手动开始。切到后台自动暂停，返回前台继续。一次只计一项，离开学习请点结束。</p>
- ${pl()?`<details><summary>原有时段参考 · 周一至周六</summary><div class=timegrid>${Object.keys(labels).map(c=>'<div><b>'+labels[c]+'</b>'+schedule.filter(x=>x[0]===c).map(x=>'<p>'+x[1]+' '+x[2]+'</p>').join('')+'</div>').join('')}</div><p>11:00–11:10 数学课间休息。时间段可按需选用，基础阶段每天以课表为准。</p></details>`:''}
+ <details><summary>计时明细与补录</summary><div id=detail52>${widget()[1]}</div><p>在上面选择统计日期、科目和活动，输入漏记的分钟数。负数扣减，不会低于零。请勿重复计算已计时部分。</p><div class=pb><input type=number id=adj min=-1440 max=1440 step=1 placeholder="分钟，如 15 或 -5" aria-label="调整分钟">${link('tim:add','确认调整','btn primary')}</div>
+ <p>进入练习自动计时。词汇首次操作或填写句子笔记开始计时。讲解复盘和英语网课请手动开始。切到后台自动暂停，返回前台继续。一次只计一项，离开学习请点结束。</p></details>
+ ${pl()?`<details><summary>分时安排 · 周一至周六</summary><div class=timegrid>${Object.keys(labels).map(c=>'<div><b>'+labels[c]+'</b>'+schedule.filter(x=>x[0]===c).map(x=>'<p>'+x[1]+' '+x[2]+'</p>').join('')+'</div>').join('')}</div><p>11:00–11:10 数学课间休息。周日综合复盘，查漏补缺。</p></details>`:''}
  </section>`
 }
 function paintTime(){
- if($('#live'))$('#live').innerHTML=widget()
+ if($('#live')){const [top,list]=widget();$('#live').innerHTML=top;$('#detail52').innerHTML=list}
  const st=stats(db,d)
  if($('#clock'))$('#clock').textContent=clock(run===activeCode+'晚间复习'?ledger(st)[run]||0:practiceSec(st,activeCode))
  const h=$('.metrics strong');if(h)h.textContent=mins(total(st))
@@ -1028,7 +1035,7 @@ function syncView(){
 function header(p){
  const nav=[['home','home','今日学习'],['errors','err','错题本'],['progress','chart','学习进度']]
  return `<header><div class="wrap top flex">
- <button type="button" class="brand flex" data-action="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk5OGJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3NDFkOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMyIgZmlsbD0idXJsKCNhKSIvPgo8cGF0aCBmaWxsPSIjZGZkYmZmIiBkPSJNOSAxNnExMCAxIDE0IDZ2MTVxLTUtNS0xNC02eiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTI1IDIxbDE0LTd2MTdxLTEwIDItMTQgNnpNMTMgMTJsMjUtMy0xNSAxMHoiLz4KPHBhdGggZmlsbD0iI2NlYzdmZiIgZD0iTTIyIDE2bDE2LTctMTUgMTB6Ii8+Cjwvc3ZnPgo=" width="38" height="38" alt="">研习室<span>MBA V5.1 · 基础篇</span></button>
+ <button type="button" class="brand flex" data-action="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk5OGJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3NDFkOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMyIgZmlsbD0idXJsKCNhKSIvPgo8cGF0aCBmaWxsPSIjZGZkYmZmIiBkPSJNOSAxNnExMCAxIDE0IDZ2MTVxLTUtNS0xNC02eiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTI1IDIxbDE0LTd2MTdxLTEwIDItMTQgNnpNMTMgMTJsMjUtMy0xNSAxMHoiLz4KPHBhdGggZmlsbD0iI2NlYzdmZiIgZD0iTTIyIDE2bDE2LTctMTUgMTB6Ii8+Cjwvc3ZnPgo=" width="38" height="38" alt="">研习室<span>MBA V5.2 · 基础篇</span></button>
  <nav>${nav.map(([url,icon,text])=>`<button type="button" data-action="${url}" ${url===p?'class="active" aria-current="page"':''}>${ic(icon)}${text}</button>`).join('')}</nav>
  <button class="profile flex" data-action="profile">
  <span class="avatar">研</span>我的 ${ic('down',15)}</button></div></header>${lost?'<div class="notice">本机存储不可用，请使用允许保存数据的普通浏览窗口。</div>':''}`
@@ -1156,13 +1163,14 @@ for(let code of ['m','l'])topics[code].forEach(([pg,fp,title,rule,...items],j)=>
  bank[id]={id,code,base5:true,pg:+pg,fp:+fp,title,rule,ask,key:code==='m'?key:+(key==='否'),choices:code==='m'?null:['是','否'],unit:'',form:'分数或小数',steps:[rule,why],trap:code==='m'?'核对题目所求、单位和正负号。':'举一个满足前提却不满足结论的例子，检查是否可能。',level:t?'变式':'基础',n:100+j+t*30,i:0,guide:[code==='m'?'先圈出要求的量，写出数量关系。':'找出已知前提和待判断的结论。',rule,other+(code==='l'?'（填是或否）':''),ans,ex]}
  }
 })
+function sunday52(n){return new Date(plus(start5,n)+'T00:00:00Z').getUTCDay()===0}
 function row5(n){
- let w=Math.floor(n/7),r=n%7,t=6*w+r
  if(n>=70)return [[[30,32],[36,37]],[[41,44],[42,47]],[[56,57],[49,54]]][n-70]
- if(r===6)return [[0,2],[1,4]].map(a=>a.map(x=>w*6+x))
+ const t=n-Math.floor((n+4)/7)
+ if(sunday52(n))return n===2?[[0,1],[0,1]]:[[t-6,t-3],[t-5,t-1]]
  return [[t],[t]]
 }
-function label5(n){return n>=70?'收尾复盘':n%7===6?'第 '+(1+Math.floor(n/7))+' 周复习':n<35?'基础学习':'变式复练'}
+function label5(n){return n>=70?'收尾复盘':sunday52(n)?'周日综合复盘':n<35?'基础学习':'变式复练'}
 function names5(n,c){return row5(n)[+(c==='l')].map(i=>bank[c+'b'+i].title).join('、')}
 function show5(n){
  chosenDay=n;cur=0;wrongOnly=false;pickId=-1;notice='';show=false;go('home');$('#base5').scrollIntoView({block:'start'})
@@ -1175,7 +1183,7 @@ function scan5(kind,p){
  if(!b.open)b.showModal()
 }
 function btn5(a,t,b=false){return '<button class="btn '+(b?'primary':'outline')+'" data-b5="'+a+'">'+t+'</button>'}
-function pages5(q){return '<div class="pb">'+(scans.BM0?btn5('B'+q.pg,'讲义 P'+q.pg)+btn5('F'+q.fp,'公式册 P'+q.fp):'讲义 P'+q.pg+'　公式册 P'+q.fp)+btn5('a'+chapter5(q.pg),'原题答题卡')+'</div>'}
+function pages5(q){return '<details class="refs52"><summary>教材页码与答题卡</summary><div class="pb">'+(scans.BM0?btn5('B'+q.pg,'讲义 P'+q.pg)+btn5('F'+q.fp,'公式册 P'+q.fp):'讲义 P'+q.pg+'　公式册 P'+q.fp)+btn5('a'+chapter5(q.pg),'原题答题卡')+'</div></details>'}
 function answer5(j){
  let a=db.paper5?.[j]||{},key=keys5[j]
  showModal(outline5[j]+' · 原题答题卡','<p>对照讲义选答案，选择后立即核对并保存。可改选，独立记录，不计入随堂错题本。答案见 P'+(j===11?141:124)+'。</p><select id="ch5">'+outline5.map((x,i)=>'<option value="'+i+'" '+(i===j?'selected':'')+'>'+x+'</option>').join('')+'</select> '+(scans.BM0?btn5('B'+chap5[j],'打开原书'):'')+'<div>'+[...key].map((v,k)=>'<div class="ans5"><b>'+two(k+1)+'</b>'+[...'ABCDE'].map(x=>'<button data-q5="'+k+x+'" class="'+(a[k]===x?'on5':'')+'">'+x+'</button>').join('')+'<span>'+(a[k]?a[k]===v?'✓':'答 '+v:'')+'</span></div>').join('')+'</div>')
@@ -1196,7 +1204,7 @@ function evening5(){
  let n=which(),h=Math.min(72,n),v=deck(n),date=plus(start5,n)
  const cards=schedule.filter(x=>x[2]==='晚间复习').map(([c,time])=>{
  let en=c==='e',u=db.pin5?.[c]??h,ids=en?v:row5(u)[+(c==='l')].map(j=>c+'n'+j),done=ids.filter(i=>db.night5?.[n]?.[i]===true).length
- return '<article class="course paper '+c+'"><div class="cardtop"><h3>'+labels[c]+'</h3><div class="duration flex">'+time+'</div>'+object({m:0,e:2,l:1}[c])+'</div><p>'+(en?'本组 20 词 · 看义拼写':names5(u,c))+'</p><div class="mix">'+(en?'词书 #'+(v[0]+1)+'–'+(v[n%45===44?17:19]+1)+(n%45===44?' ＋ 2 个旧词':''):'第 '+(u+1)+' 天 · 讲义 '+ids.map(id=>'P'+bank[id].pg).join('、'))+'</div><div class="prog flex">本轮答对 <b>'+done+' / '+ids.length+'</b></div>'+bar(done,ids.length)+'<div class="pb">'+(en?btn5('words','复习本组单词',true):ids.map(id=>btn5('q'+id,(db.night5?.[n]?.[id]?'再练 · ':'')+bank[id].title,true)).join(''))+'</div></article>'
+ return '<article class="course paper '+c+'"><div class="cardtop"><h3>'+labels[c]+'</h3><div class="duration flex">'+time+'</div>'+object({m:0,e:2,l:1}[c])+'</div><p>'+(en?'本组 20 词 · 看义拼写':names5(u,c))+'</p><div class="mix">'+(en?'词书 #'+(v[0]+1)+'–'+(v[n%45===44?17:19]+1)+(n%45===44?' ＋ 2 个旧词':''):'第 '+(u+1)+' 天 · 40 分钟')+'</div><div class="prog flex">本轮答对 <b>'+done+' / '+ids.length+'</b></div>'+bar(done,ids.length)+'<div class="pb">'+(en?btn5('words','复习本组单词',true):ids.map(id=>btn5('q'+id,(db.night5?.[n]?.[id]?'再练 · ':'')+bank[id].title,true)).join(''))+'</div></article>'
  }).join('')
  return '<section id="night5" style="scroll-margin-top:85px"><div class="sectionhead flex"><h2>晚间 · 课后复习</h2><span>'+dateText(date,true)+'</span></div><p style="margin:0 0 18px;line-height:1.8">先合上讲义，独立作答，再对照解析。数学、逻辑为本课延伸练习。复习内容跟随上方课程和单科停留设置。</p><div class="cards">'+cards+'</div></section>'
 }
@@ -1216,12 +1224,12 @@ function stopNight5(){if(run==='e晚间复习'){tick();run='';save();paintTime()
 modal.addEventListener('close',()=>{if(!modal.open&&$('#spell5'))stopNight5()})
 
 
-function plan5(n){
+function plan5(n,english){
  let h=Math.min(72,n),due5=reviewList(db,d).length
- return '<section id="base5"><div class="ph"><div><div class="pk">融昱　/　'+label5(h)+'　·　'+dateText(plus(start5,h),true)+'</div><h2>第 '+(h+1)+' 天　数学与逻辑</h2></div><div class="pb">'+btn5('night','课后复习')+btn5('map','73 天课表')+btn5('a0','讲义答题卡')+'</div></div><p>'+(n>72?'本期已结束。可从课表回看任意一天。':h%7===6?'先复练到期错题，再闭卷重做下方知识点。':'每科约 30 分钟。先读原页，独立做随堂题，再选一道同类原题。能说清理由再加练。')+'</p><div class="duo5">'+['m','l'].map((c,j)=>{
+ return '<section id="base5"><div class="ph"><div><div class="pk">融昱　/　'+label5(h)+'　·　'+dateText(plus(start5,h),true)+'</div><h2>第 '+(h+1)+' 天　学习安排</h2></div><div class="pb">'+btn5('night','课后复习')+btn5('map','73 天课表')+btn5('a0','讲义答题卡')+'</div></div><p>'+(n>72?'本期已结束。可从课表回看任意一天。':sunday52(h)?'周日综合复盘 · 先做错题，再查漏补缺。':'数学、逻辑各 1.5–2 小时，晚间复习另计。')+'</p><div class="flow52">'+['m','l'].map((c,j)=>{
  let u=db.pin5?.[c]??h,ids=row5(u)[j],q=bank[c+'b'+ids[0]]
- return '<div class="box5"><div class="pk">'+labels[c]+' · 第 '+(u+1)+' 天'+(db.pin5?.[c]!=null?'　已固定':'')+'</div><h3>'+names5(u,c)+'</h3>'+ids.map(i=>{let r=bank[c+'b'+i];return '<p>'+(ids.length>1?'<b>'+r.title+'</b>　':'')+r.rule+'</p>'+pages5(r)}).join('')+'<div class="pb">'+ids.map(i=>{let id=c+'b'+i;return btn5('q'+id,(db.last43?.['study'+id]?'重做 · ': '随堂练习 · ')+bank[id].title,true)}).join('')+btn5('p'+c,db.pin5?.[c]!=null?'跟回课表':'留在本课')+'</div></div>'
- }).join('')+'</div><div class="pb">'+(h?btn5('d'+(h-1),'前一天'):'')+btn5('today','今天')+(h<72?btn5('d'+(h+1),'后一天'):'')+link('errors','到期错题 · '+due5,'btn outline')+'</div><p>「留在本课」只固定该科，英语继续按日期推进。页码对应原书章节或相关例题。晚间练习按本课考点自编，变式复练日回做基础题。</p></section>'
+ return '<div class="box5"><div class="pk">'+labels[c]+'　'+(sunday52(h)?'综合复盘':daySlots[c])+(c==='m'&&!sunday52(h)?'　11:00 休息 10 分钟':'')+(u!==h?' · 第 '+(u+1)+' 天':'')+(db.pin5?.[c]!=null?'　已固定':'')+'</div><h3>'+names5(u,c)+'</h3>'+ids.map(i=>{let r=bank[c+'b'+i];return '<p>'+(ids.length>1?'<b>'+r.title+'</b>　':'')+r.rule+'</p>'+pages5(r)}).join('')+'<div class="pb">'+ids.map(i=>{let id=c+'b'+i;return btn5('q'+id,(db.last43?.['study'+id]?'重做 · ': '随堂练习 · ')+bank[id].title,true)}).join('')+btn5('p'+c,db.pin5?.[c]!=null?'跟回课表':'留在本课')+'</div></div>'
+ }).join(english)+'</div><div class="pb">'+(h?btn5('d'+(h-1),'前一天'):'')+btn5('today','今天')+(h<72?btn5('d'+(h+1),'后一天'):'')+link('errors','到期错题 · '+due5,'btn outline')+'</div><p>「留在本课」只固定该科，英语继续按日期推进。</p></section>'
 }
 document.addEventListener('click',e=>{
  let a=e.target.closest('[data-b5]')?.dataset.b5;if(!a)return
@@ -1246,7 +1254,7 @@ cur=Math.min(cur,arr.length-1)
 const i=arr[cur], [word,meaning]=p.words[i],line=dailyLines[n%7],tasks=['新词或复习词 · 20 个','看义拼写','听写核对','错词复练']
 return `<section class="paper planner"><div class="ph"><div><div class="pk">${esc(String(p.school||"MBA"))}　/　备考计划</div><h2>初试目标　<strong>${m+l+w+e}</strong> / 300</h2></div><div><b>管综 ${m+l+w}　·　英语二 ${e}</b><p>数学 ${m} / 75　逻辑 ${l} / 60　写作 ${w} / 65</p></div></div>
 <details><summary>备考节奏与分数拆解</summary><p>2026 年 12 月至 2027 年 3 月开班前，数学和逻辑用基础讲解与独立练习，英语每天先练 20 词。</p><p>数学先争取答对 ${Math.ceil(m/3)} 题。逻辑目标 ${l} 分，按每题 2 分，训练时争取至少答对 ${Math.ceil(l/2)} 题。3 月前暂不安排写作和长难句。</p><p>英语二作答顺序　${p.order.map(esc).join(' › ')}</p><p>夜间练习按当天课表出题。讲义答题卡单独统计。</p></details>
-${plan5(n)}<div class="ph"><h3>英语 · ${n>=45?"第二轮及后续复习":n===44?"18 个新词＋2 个复习词":"每日 20 词"}</h3><div class="pb">${n?planButton('prev','前一天'):''}${planButton('today','今天')}${planButton('next','后一天')}</div></div>
+${plan5(n,`<div class="eng52"><div class="pk">英语　${sunday52(n)?"综合复盘":daySlots.e}</div><div class="ph"><h3>${n>=45?"第二轮及后续复习":n===44?"18 个新词＋2 个复习词":"每日 20 词"}</h3><div class="pb">${n?planButton('prev','前一天'):''}${planButton('today','今天')}${planButton('next','后一天')}</div></div>
 <p>第 ${n+1} 天 · ${dateText(plus(start5,n),true)}${n===0?'　重听融昱第 1 讲':''}　／　词书 #${days[0]+1}–${days[n%45===44?17:19]+1}</p>
 <div class="ptasks">${tasks.map((t,k)=>`<label><input type="checkbox" data-task="v${k}" ${r.tasks["v"+k]?'checked':''}> ${t}</label>`).join('')}</div>
 <div class="pduo"><div class="pc vocab"><div class=ph><b>${wrongOnly?'错词复练':'每日 20 词'}</b><span>已练 ${count} / 20</span></div><progress max=20 value="${count}"></progress>
@@ -1260,7 +1268,7 @@ ${!show?'<form id="dict"><input required aria-label="输入英文单词" autocom
 <div class=pb>${show?(wrongOnly&&notice.match(/选对|正确/)?planButton('ok','已掌握',true):'')+planButton('miss','再练'):'<small>先尝试拼写，再核对</small>'}${planButton('skip','下一词')}</div>
 `}
 ${controls('word')}<div class=pb>${planButton('list',wrongOnly?'回到今日词表':'错词复练 · '+missed().length)}${planButton('all','本组词表')}</div></div>
-<div class=pc><div class=pk>选做 · 每日一句　/　自编 · ${line[0]}</div><div class=psentence>${line[1]}</div>${planButton('sentence','听整句')}<p>${line[2]}</p><textarea id=pnote placeholder="试着写出主干或翻译" aria-label="句子笔记">${esc(String(r.note||''))}</textarea><button class="btn outline" data-line43>提交理解，查看拆解</button>${controls('line')}<p>首周 7 句循环复练。跟读后可在语音对话里纠音。</p></div></div>
+<div class=pc><div class=pk>选做 · 每日一句　/　自编 · ${line[0]}</div><div class=psentence>${line[1]}</div>${planButton('sentence','听整句')}<p>${line[2]}</p><textarea id=pnote placeholder="试着写出主干或翻译" aria-label="句子笔记">${esc(String(r.note||''))}</textarea><button class="btn outline" data-line43>提交理解，查看拆解</button>${controls('line')}<p>首周 7 句循环复练。跟读后可在语音对话里纠音。</p></div></div></div>`)}
 <details><summary>个人计划与备份</summary><p>词表共 898 词。每 45 天一轮，最后一天安排 18 个词和 2 个复习词。选错、模糊和忘记的词会进入复练。答题后点“继续”查看用法。高频标注来自新东方考研英语词组与词汇整理，不代表英语二单独统计的义项频次。错词答对后点“已掌握”移出。勾选任务不增加时长。晚上可用 30 分钟回看网课、10 分钟复盘。备份包含个人学习包，请勿上传到公开仓库。</p><div class=pb>${planButton('import','重新导入学习包')}${link('export','导出备份','btn outline')}</div></details></section>`}
 function sayWord(x,speed,lang='en-US'){if(!window.speechSynthesis)return toast('当前浏览器无法朗读，请使用系统英语语音');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(x);u.lang=lang;u.rate=speed;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('发音不可用，请检查系统英语语音与音量')};speechSynthesis.speak(u)}
 function redraw(){let a=$('.planner:not(.times)'),y=a.getBoundingClientRect().top;a.outerHTML=planner();if($('#night5'))$('#night5').outerHTML=evening5();window.scrollBy(0,$('.planner:not(.times)').getBoundingClientRect().top-y);save()}
@@ -1301,7 +1309,7 @@ function home(){
  <p class="dailycheer">${dailyCheer(day())}</p>
  <p>备考目标 · 2028 年 12 月 MBA 联考</p>
  <div class="metrics flex">${metrics.map(([ico,label,v,unit])=>`<div class="flex">${ic(ico,19)}<span>${label}</span><strong>${v}</strong>${unit}</div>`).join('')}</div></div></section>
- ${planner()}${panel()}${evening5()}<section class="revbox paper flex"><div class="rmark">${ic('repeat',26)}</div><div><h3>错题复练</h3>
+ ${panel()}${planner()}${evening5()}<section class="revbox paper flex"><div class="rmark">${ic('repeat',26)}</div><div><h3>错题复练</h3>
  <p>${n?'有 '+n+' 道错题可以复练，答对后将安排下次复习。':all?'今天的复练已完成，可到错题本查看下次安排。':'今天暂无待复练的错题，答错的题会自动收录。'}</p></div>
  ${link(n?'review':'errors',n?'开始复练':'查看错题本','btn outline')}</section>
  ${footer()}</main>`
@@ -1458,7 +1466,7 @@ function study(p,q){
  <div class="roomtop flex">
  <div class="flex land">${link(rev?'errors':q.base5?'home':'catalog',ic(rev?'err':'list',20)+(rev?'错题本':q.base5?'返回首页':'课程目录'),'btn outline')}<h2>${s.name}</h2><span class="barlabel">${rev?'错题复练':q.base5?'基础班':'独立题库'}</span></div>
  <div class="flex counter">${intro?'第 '+(q.i+1)+' 节':index} ${rev||q.base5?'':bar(course.n,10)}</div>
- <div class="flex timer ${paused?'paused':''}">${ic('clock',18)}<b id="clock">${clock(q.night?ledger(stats(db,d))[q.code+'晚间复习']||0:practiceSec(stats(db,d),q.code))}</b><span>/ ${q.night?"40":q.base5?"30":"60"}:00</span>${smallIcon('pause',paused?'play':'pause',paused?'继续计时':'暂停计时')}</div>
+ <div class="flex timer ${paused?'paused':''}">${ic('clock',18)}<b id="clock">${clock(q.night?ledger(stats(db,d))[q.code+'晚间复习']||0:practiceSec(stats(db,d),q.code))}</b><span>${q.night?'/ 40:00':q.base5?'练习':'/ 60:00'}</span>${smallIcon('pause',paused?'play':'pause',paused?'继续计时':'暂停计时')}</div>
  </div>
  <div class="desk"><section class="question paper ${q.code}"><div class="scroll">${content(p,q)}</div>
  ${!intro&&!rev&&result&&[1,2,4].includes(q.n)&&!course.finished?'<div class="rest">本节已练完。能讲清解题思路再继续。'+link('home','先学到这里','aslink')+'</div>':''}
@@ -1506,7 +1514,7 @@ function render(keep=false){
    $('.analysis').ontoggle=e=>{if(e.target.open)box.scrollTop+=e.target.getBoundingClientRect().top-box.getBoundingClientRect().top-6}
   }
  }else if($('#status'))$('#status').onchange=e=>{status=e.target.value;render()}
- document.title=(studyMode?nm(q.code)+' · '+q.title:p==='errors'?'错题本':p==='progress'?'学习进度':'MBA V5.1')+' | 研习室'
+ document.title=(studyMode?nm(q.code)+' · '+q.title:p==='errors'?'错题本':p==='progress'?'学习进度':'MBA V5.2')+' | 研习室'
  if(!keep)window.scrollTo(0,0)
 }
 function submit(q,p){
