@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>研习室 · MBA V5.4</title>
+<title>研习室 · MBA V5.4.1</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="研习室">
@@ -1071,7 +1071,7 @@ function syncView(){
 function header(p){
  const nav=[['home','home','今日学习'],['errors','err','错题本'],['progress','chart','学习进度']]
  return `<header><div class="wrap top flex">
- <button type="button" class="brand flex" data-action="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk5OGJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3NDFkOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMyIgZmlsbD0idXJsKCNhKSIvPgo8cGF0aCBmaWxsPSIjZGZkYmZmIiBkPSJNOSAxNnExMCAxIDE0IDZ2MTVxLTUtNS0xNC02eiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTI1IDIxbDE0LTd2MTdxLTEwIDItMTQgNnpNMTMgMTJsMjUtMy0xNSAxMHoiLz4KPHBhdGggZmlsbD0iI2NlYzdmZiIgZD0iTTIyIDE2bDE2LTctMTUgMTB6Ii8+Cjwvc3ZnPgo=" width="38" height="38" alt="">研习室<span>MBA V5.4 · 基础篇</span></button>
+ <button type="button" class="brand flex" data-action="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk5OGJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3NDFkOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMyIgZmlsbD0idXJsKCNhKSIvPgo8cGF0aCBmaWxsPSIjZGZkYmZmIiBkPSJNOSAxNnExMCAxIDE0IDZ2MTVxLTUtNS0xNC02eiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTI1IDIxbDE0LTd2MTdxLTEwIDItMTQgNnpNMTMgMTJsMjUtMy0xNSAxMHoiLz4KPHBhdGggZmlsbD0iI2NlYzdmZiIgZD0iTTIyIDE2bDE2LTctMTUgMTB6Ii8+Cjwvc3ZnPgo=" width="38" height="38" alt="">研习室<span>MBA V5.4.1 · 基础篇</span></button>
  <nav>${nav.map(([url,icon,text])=>`<button type="button" data-action="${url}" ${url===p?'class="active" aria-current="page"':''}>${ic(icon)}${text}</button>`).join('')}</nav>
  <button class="profile flex" data-action="profile">
  <span class="avatar">研</span>我的 ${ic('down',15)}</button></div></header>${lost?'<div class="notice">本机存储不可用，请使用允许保存数据的普通浏览窗口。</div>':''}`
@@ -1346,7 +1346,7 @@ ${!show?'<form id="dict"><input required aria-label="输入英文单词" autocom
 <div role=status id=msg>${esc(notice)}</div>
 <div class=pb>${show?(wrongOnly&&notice.match(/选对|正确/)?planButton('ok','已掌握',true):'')+planButton('miss','再练'):'<small>先尝试拼写，再核对</small>'}${planButton('skip','下一词')}</div>
 `}
-${controls('word')}<div class=pb>${planButton('list',wrongOnly?'回到今日词表':'错词复练 · '+missed().length)}${planButton('all','本组词表')}</div></div>
+<div class=pb>${planButton('list',wrongOnly?'回到今日词表':'错词复练 · '+missed().length)}${planButton('all','本组词表')}</div></div>
 <div id="context54">${panel54(i)}</div></div></div>`)}
 
 <details><summary>词句来源与旧版笔记</summary><p>真题句选自 <a target="_blank" rel="noopener noreferrer" href="https://github.com/LIziak112/structured-kaoyan-english">Structured Kaoyan English</a> 1998–2025 年阅读、阅读新题型及写作题干，按词形匹配，已整理部分排版与拼写。整理版可能有转录误差。翻译链接仅在点击时将该句送往 Google 翻译。巧记中的谐音、字形仅用于联想，发音以朗读为准。</p><p>拆词提示节选并改编自 <a href="https://github.com/openetymology/OpenEtymology" target="_blank" rel="noopener noreferrer">OpenEtymology</a> 五套公开词书，删减、重排后按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> 共享，仅供记忆参考。释义据 ECDICT / node-ecdict 精简及补充。</p><details><summary>词典授权 MIT</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">MIT License
@@ -1435,7 +1435,7 @@ function goal53(){
  const p=pl()
  if(!p)return ''
  const [m,l,w,e]=p.targets
- return `<div class="goal53"><div class="school531"><span>${esc(String(p.school||"MBA"))} · 2028 年 12 月</span><small>V5.4</small></div>
+ return `<div class="goal53"><div class="school531"><span>${esc(String(p.school||"MBA"))} · 2028 年 12 月</span><small>V5.4.1</small></div>
  <h2>初试目标 <strong>${m+l+w+e}</strong> / 300 <button type="button" id="break531" aria-label="查看备考节奏与分数拆解">分数拆解 ›</button></h2>
  <div class="parts53"><b>管综 ${m+l+w}</b><span>数学 ${m} · 逻辑 ${l} · 写作 ${w}</span><b>英语二 ${e}</b></div></div>`
 }
@@ -1653,7 +1653,7 @@ function render(keep=false){
    $('.analysis').ontoggle=e=>{if(e.target.open)box.scrollTop+=e.target.getBoundingClientRect().top-box.getBoundingClientRect().top-6}
   }
  }else if($('#status'))$('#status').onchange=e=>{status=e.target.value;render()}
- document.title=(studyMode?nm(q.code)+' · '+q.title:p==='errors'?'错题本':p==='progress'?'学习进度':'MBA V5.4')+' | 研习室'
+ document.title=(studyMode?nm(q.code)+' · '+q.title:p==='errors'?'错题本':p==='progress'?'学习进度':'MBA V5.4.1')+' | 研习室'
  if(!keep)window.scrollTo(0,0)
 }
 function submit(q,p){
