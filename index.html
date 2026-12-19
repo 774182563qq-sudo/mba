@@ -15,7 +15,7 @@
 #ww6{width:100%;min-height:110px;display:block;margin:10px 0}
 .ask[data-ink]{touch-action:none;user-select:none;-webkit-user-select:none}
 .ink60{background:#e5d9ff}.ink61{background:#cdeafe}.ink62{background:#ffdfb0}
-</style><title>研习室 · MBA V6.1</title>
+</style><title>研习室 · MBA V6.2</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="研习室">
@@ -436,6 +436,12 @@ nav{gap:14px}nav button{font-size:.87rem}nav .ic{display:none}
 #sk7{width:100%;border:1px solid #e1deed;border-radius:10px;background:white;padding:10px;font:inherit}
 #timer7 small{color:#615c79}.mem7{background:#f6f3ff;padding:12px;border-radius:10px;font-size:16px;line-height:1.7}
 .mem7 div+div{margin-top:7px}.mem7 b{color:#5944a7}
+</style><style>
+.essay8{font-size:17px;overflow-wrap:anywhere}.essay8 details{border-top:1px solid #e7e4f1;padding:9px 0}.essay8 small,.essay8 [role=status]{font-weight:400;color:#626078;font-size:14px}
+.essay8 #sk7{min-height:145px;resize:vertical;line-height:1.7}.essay8 button{min-height:44px}
+.feedback8{scroll-margin-top:78px;margin-top:22px;outline:none}.essay8 .tip8{padding:12px;background:#f1eefe;border-left:3px solid #7963cd}
+.pair8{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}.pair8>div{background:white;border:1px solid #e6e3f0;border-radius:12px;padding:15px;white-space:pre-wrap;align-self:start}
+.pair8 b{color:#5344a4}@media(max-width:720px){.pair8{grid-template-columns:100%}}
 </style></head><body><div id="app"><p style="padding:36px;text-align:center">正在打开研习室… 若长时间停留，请检查浏览器是否启用了 JavaScript。</p></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <noscript>当前预览不支持交互。请将这份 HTML 保存到电脑，用 Chrome、Edge 或 Safari 打开。</noscript><script>
 (()=>{'use strict';
@@ -1120,12 +1126,74 @@ const sk7=[
  [85,'论证有效性分析','某店盈利，因此负责人断言新开的每家店都能盈利。','这个结论需要哪些相似条件？','点出缺失的条件，说明它为何影响推广结论。'],
  [81,'换角度构思','集中采购降低了单价，却拉长了交付时间。','能从成本和经营风险各写一句吗？','两句分别写清影响路径，删掉意思重复的话。'],
  [75,'决策','商家在旺季加班增产，淡季又出现库存积压。','追求当期产量，可能忽略了哪段时间的需求？','从决策目标、时间跨度和库存成本三处选择一个切口。']]
-function writing7(n){
- const [pg,topic,scene,ask,tip]=sk7[n%sk7.length],r=track()
- return '<details class="side6"><summary>写作随练 · 选做 1 分钟</summary><p>'+scene+' '+ask+'</p><textarea id="sk7" rows="2" placeholder="用一句话写出判断和理由">'+esc(r.sk7||'')+'</textarea><details><summary>看《思库》思路</summary><p>'+topic+' · 书页 '+pg+'　'+tip+'</p><small>按 2027 版设计的自编练习</small></details></details>'
+const cases8=[["高峰期的一笔订单值多少钱", "午市只剩一条出餐线，外卖和堂食都在排队。店长想在这一小时提高经营收益，打算优先处理所有外卖。", "资源只能用一次。机会成本是放弃的可行方案中，价值最高的那个所能带来的净收益。2017 年扩产与研发也可以这样比较。", "只看外卖单价，会漏掉什么？", "把有限的午市产能全部让给外卖，未必能让门店赚得更多。", "出餐线已经满负荷运转，多接一单外卖，就可能把一位等不及的堂食顾客推向隔壁。", "比较两种安排，应当算出同一段时间各自能留下多少收益，还要把等待引起的退单算进去。", "假设十分钟可做两单外卖，各留八元，也可做一份堂食套餐，留下二十元。选择外卖的机会成本是二十元，两种方案相差四元。", "若堂食区无人等候，闲置时间便有了别的用途。店长可以随客流调整接单量。", "外卖", "满负荷/占用/有限/挤/产能/只有/稀缺", "流失/放弃/损失/少赚/失去/退单/错过", "十分钟/每分钟/单位时间/同一/相同时间/元", "空闲/闲置/调整/分时/低峰/错峰", "哪种安排更好，按什么标准判断？", "指出哪项资源两边不能同时用。", "若把这十分钟留给堂食，原本能赚多少？", "试算同样十分钟内的净收益，别把差额当机会成本。", "没人排队时，你的取舍会变吗？"], ["同样的优惠券，为何要分开用", "某连锁品牌准备给两家门店统一发一批午市堂食券，希望提高当周利润。甲店午市经常满座，下午却有空桌。乙店还有空位，但后厨缺人，午市已经频繁延迟出餐。两店客单价相同。", "条件意识要求把目标放回现实限制中。这里的目标是增加利润。券能改变到店意愿，却不能直接增加座位或厨师。先找哪一步卡住，再推演多来一桌会怎样。", "有人说，发券至少能增加人气。人气在哪一步才能变成利润？", "客单价相同，能说明两家店每笔生意的金额相近，却不能说明它们接下一笔生意的能力相同。若目标是提高当周利润，我不赞成两店统一发午市堂食券。", "优惠券能降低顾客尝试的门槛。门店要从中获益，还得满足两个条件。顾客原本没有打算来，如今被优惠吸引而来，门店也有余力把这笔新增需求变成一笔完成的交易。任何一环落空，领券人数再多，也可能只给门店多添一笔折扣。", "以甲店为例，午市的座位通常已被占满。此时多来一桌人，最先增加的很可能是等位时间。假如领券的是每天都来的熟客，他仍在十二点坐上原来那张桌子，点了同样的菜，门店却少收了几元钱。一天之内，即便核销数十分好看，实际接待的桌数也可能没有变化。甲店更值得试的是下午限定券，把时间灵活的顾客引到空桌旁，同时给午市腾出接待新客的机会。", "乙店的空椅子容易让人误判。顾客可以立刻落座，却要等后厨腾出手来。订单集中涌入，原有顾客的等待也会延长。一旦有人取消订单，已经下锅的食材和花掉的工时就难以收回。与其急着把空桌坐满，乙店可以先在午市缩减耗时菜品，调整备餐分工，观察按时出餐的份数能否增加。", "当然，满座也可能只持续半小时。若甲店在午市后半段已有空位，限定入店时间的小批量优惠券仍值得尝试。乙店补足人手后，也可以做同样的试验。比较相近工作日的实际利润时，既要看多卖了多少份，也要扣除原有订单的让利和额外用工成本。管理者先找到妨碍成交的环节，再决定把优惠送给谁、用在何时，才能看清一张券究竟创造了多少价值。", "不宜/不该/不应/不能/不赞成/不一定/应该/建议/无需/可以/不发/应当/不必/没必要/分开/不适合/不都/都该/都得/都发", "让利/折扣/利润/新增/增量/毛利/少收/成本/收益/转化/多赚", "排队/等位/等座/翻台/挤占/坐不下/空桌/下午/错峰/分流", "出餐/退单/后厨/备餐/延迟/等餐/积压/取消/投诉", "若/如果/除非/低峰/闲时/补足/补齐/调整/错峰/试点/限定/先解决", "直接回答是否统一发午市券，并明确目标。", "多来的顾客能否成交？本来就会来的客人用券，利润怎样变？", "甲店来了新客却没空桌，下一步会怎样？", "乙店有空桌，为什么仍可能丢单？把后厨和顾客的反应连起来。", "只改一个条件，说明什么时候你愿意发券。"], ["谁来教会新人", "店长希望老员工带教，但月奖只按个人销售额分配。带教占用接单时间，新人独立上岗后全组都能受益。", "合作带来的收益和付出的成本可能落在不同人身上。写清谁承担、谁受益，才能解释个人选择为何偏离团队目标。", "再开一次动员会能改变什么？", "让熟手愿意教人，先要让带教的贡献在奖金里看得见。", "师傅拿出一小时纠正动作，便少了一小时接单的机会，月末个人提成也可能随之减少。", "新人熟练后，整个班组的接单量都有望提高。收益由大家分享，代价却由师傅独担，推迟带教就成了可以预料的选择。", "店长可以给带教班次预留培训工时，再按新人独立值班后的合格率发放带教奖。", "若只统计带教次数，签个到就能领钱。让新人独立操作并抽查成品，才能看清培训是否真正有效。", "带教/培训/教人", "时间/少接/少卖/提成/牺牲/成本", "团队/大家/集体/全组/班组", "奖励/补贴/带教奖/工时/分成", "考核/合格/抽查/独立", "你要改变谁的选择？", "师傅少得了什么？", "谁分享了新人的产出？", "给一条具体的补偿规则。", "如何防止只签到不教人？"], ["已经花出去的钱", "商圈客流锐减，门店装修费不可退。有人坚持熬到收回装修费才能关店。", "沉没成本指过去已发生且无法收回的支出。继续经营要比较从今天起仍会改变的收入和支出。", "如果今天免费接手同样的店，还会继续开吗？", "装修花了多少钱，单凭这一点不能决定明天是否营业。", "无论关店还是留店，已经付出且无法收回的装修费都不会改变。", "继续开门却会带来新的收入和支出。若每天多做的生意连可以省下的人工和水电都覆盖不了，等待回本反会扩大亏损。", "假如停业能省六百元，开门只能多带来四百元毛利，多开一天便多损失两百元。", "反过来，若即将恢复的客流足以弥补过渡期亏损，继续营业也有道理。支持这个决定的是未来的收益。", "装修/沉没", "不可退/收不回/无法收回/不变/已经/已付", "未来/新增/可避免/增量/省下/还会", "租金/水电/人工/元", "恢复/若/如果/除非", "你是否认可回本后再关店？", "说明哪笔钱两种选择都拿不回来。", "把能省下的开支列出来。", "选一笔会改变的支出算一算。", "什么预期会让你支持继续营业？"], ["一笔退款能买回信任吗", "门店出品出错，负责人考虑主动退款。财务担心增加支出，店长认为退款一定能换来复购。", "声誉让顾客用过去的行为预测未来。补救如何改变这种预期，是连接退款和复购的关键。", "顾客为什么愿意再冒一次险？", "主动退款值得考虑，但不能把每笔退款都当成下一笔订单。", "第一次遇到差错的顾客还在观察，万一下次再出问题，这家店愿不愿意负责。", "及时退款降低了顾客对维权成本的担忧，因而可能提高再次尝试的意愿。", "一杯错糖的饮品若能当场重做、退差价，顾客至少知道遇到问题不用来回交涉。", "若下次依旧做错，再爽快的退款也难以挽回信任。门店还得改进核单流程，再看投诉顾客的回访情况。", "退款/赔偿", "担心/担忧/风险/预期/信任", "再来/复购/再次/回头", "重做/退还/当场/及时", "流程/反复/下次/改进/质量", "对“一定”表态。", "顾客原先在担心什么？", "信任怎样影响下一次购买？", "给一个顾客能观察到的动作。", "重复犯错时结论还成立吗？"], ["快了十秒，顾客为何等得更久", "一家饮品店按首次出杯时间发奖金。出杯快了，返工也多了。店长希望缩短顾客拿到合格饮品的时间。", "规则会改变行为。先问员工怎样做最容易得奖，再看这个动作与经营目标是否一致。", "一杯做错又重做的饮料，该在哪一刻停表？", "门店应把计时终点放到顾客拿到合格饮品的那一刻。", "只奖励首次出杯速度，员工花在核对糖度上的几秒钟就成了考核中的负担。", "省掉核对也许能让第一次出杯更快，却可能让错单重回队列，连累后面的顾客。", "例如首次制作省十秒，重做却需两分钟。一旦每十杯因此多返工一杯，省下的一百秒还不够抵消返工时间。", "把返工计入交付耗时，再抽查一次合格率，才能避免员工为了早停表而提前报完工。", "交付/合格/质量", "省/省略/跳过/忽略/核对", "返工/重做/错单", "分钟/秒/排队/队列", "抽查/计入/考核/合格率", "计时终点设在哪里？", "奖励会让员工省掉哪一步？", "这一步如何影响质量？", "算算一次返工要多久。", "怎样避免虚报完成？"], ["低价策略能复制吗", "一家社区店降价后销量和利润都提高了。总部据此建议所有商场店同步降价。", "用案例支持观点，需要说明两种情境中哪些条件相同。找出一个足以改变结果的差异，例子就有了分析价值。", "即便两家店销量都涨，利润也会一起涨吗？", "社区店的成功值得借鉴，但推广前要检验新门店能否靠增量弥补让利。", "降价后，每卖一份能留下的钱减少了，增加销量才有机会填补差额。", "社区店周围有反复购买的熟客，商场店的客流却可能主要受周末活动影响。同样的折扣未必能带来相同的销量变化。", "假设每份贡献从六元降到四元，在固定开支不变时，销量要增加一半才能保住原有利润。", "总部可以先选客流结构相近的门店小范围试价，再决定哪些店适合推广。", "推广/复制/降价", "让利/少赚/毛利/单份/每份", "客流/客群/熟客/频率", "销量/一半/增量", "试价/试点/测试/相近", "你支持直接推广吗？", "降价先改变了什么？", "两类顾客有何差异？", "销量增幅要达到什么程度？", "怎样选择试点？"], ["一家赚钱，家家赚钱吗", "某店去年盈利。负责人据此断言，只要沿用同一套经营流程，新开的每家店都能盈利。请分析这一论证的漏洞。", "论证有效性分析要还原论据和结论，指出中间缺的前提，再解释前提不成立会怎样。只需说明结论尚难推出。", "能否构造一个流程相同但利润不同的情形？", "从一家门店过去的盈利推及所有新店，现有论据还不充分。", "这一推断默认旧店的盈利主要来自经营流程，却未交代它是否享有特殊的租金优惠。", "如果旧店因早年签约而租金低廉，那么沿用相同流程并不能把这项优势一同带到新店。", "即使两店的销售收入与其他成本完全相同，只要新增租金超过旧店原有利润，新店仍可能亏损。", "因此，在缺少不同门店成本与客流可比性证据的情况下，很难保证每家新店都能盈利。", "所有/每家/一家/以偏概全", "流程/归因/原因/因素", "租金/客流/位置/商圈/成本", "即使/如果/假设/即便/可能", "不足/不能推出/难以/不一定/无法/未必/不充分", "论据涉及几家，结论涉及几家？", "旧店盈利一定归功于流程吗？", "另找一个未说明的条件。", "保持流程不变，构造一个反例。", "回到证据是否足够，避免断言新店必亏。"], ["采购价之外", "集中采购让每箱原料便宜五元，到货却从一天延长到四天。门店正在决定哪些原料改用集采。", "从不同角度构思，要让每个分论点解释不同的因果关系。这里可以沿着库存占用和断货损失两条路分析。", "多囤货与少囤货分别有什么代价？", "是否集中采购，要看各类原料从下单到售出合计花了多少钱。", "为了等到四天后的下一批货，门店往往得增加库存。鲜果存放时间越长，腐损就越可能吃掉价差。", "若坚持少备货，又要承担突遇客流高峰时来不及补货的风险。此时损失的是本可完成的交易。", "同一间店里，纸杯便于久存，可以批量进货。鲜草莓保质期短，一箱坏掉几盒就可能得不偿失。", "把稳定消耗的物料交给集采，为易损原料保留本地补货渠道，才能兼顾进价与供应稳定。", "采购/集采/进价", "库存/存放/积压/腐损/损耗", "断货/缺货/补货/缺货/售罄", "纸杯/鲜/水果/原料", "分类/渠道/本地/分开/分别", "你用什么标准作采购决策？", "多囤货有什么成本？", "不囤货又有什么风险？", "拿两种具体物料对比。", "两类物料分别怎么办？"], ["旺季要不要追产量", "工厂按当月产量奖励负责人。旺季接近尾声，仓库已有余货，负责人仍计划加班增产。", "决策要先界定目标和时间范围。当月产量容易统计，但决定收益的是产品在销售期内能否售出。", "下个月卖不掉的货，由谁承担代价？", "旺季末是否加班，应当依据剩余销售期的需求来判断。", "考核只看本月产量，负责人今天就能得到奖励，积压的损失却要到下个月才显现。", "需求回落时，多生产的一批货既要付加班费，又可能只能打折清仓，产量增长反而压低整个季度的利润。", "例如节前礼盒在节后大幅贬值。若现有库存已足够交付确认订单，再开一条夜班线就需要额外的销路支撑。", "若有可靠的追加订单，且扣除加班和仓储费用后仍有收益，增产才值得考虑。", "加班/增产/产量", "考核/奖励/当月/本月", "库存/积压/仓储/清仓", "订单/礼盒/销路/卖出", "若/如果/除非/前提/只有", "明确你依据的决策标准。", "谁现在受益？", "成本什么时候显现？", "拿一个产品说明时间差。", "什么情况下增产合理？"]]
+const labels8=['观点','机制','推演','例证','边界']
+function match8(j,a){
+ const sentences=a.split(/[。！？；\n]+/).map(x=>x.trim()).filter(Boolean)
+ return cases8[j].slice(9,14).map(list=>{
+ const keys=list.split('/')
+ const best=sentences.map(s=>[keys.filter(w=>s.includes(w)).length,s]).sort((a,b)=>b[0]-a[0])[0]
+ return best?.[0]?best[1]:''
+ })
 }
-document.addEventListener('input',e=>{if(e.target.id==='sk7'){track().sk7=e.target.value;save()}})
-
+function coupon8(a){
+ const points=[
+ [/客单价|客单|消费金额/,/接待|接单|承接|能力|容量|产能|接得住/,'客单价描述已经成交的订单。把它和门店还能接待多少人区分开，才能反驳统一发券的理由。','两店每单卖得差不多，能推出两店都接得下下一桌吗？'],
+ [/满座|满桌|甲店|座位|坐满/,/排队|等位|等座|等待|流失|挤占|放弃|离开|翻台/,'甲店的关键是新增客流能否坐下来。还可以写一位熟客原价也会来，领券后少付了钱。','再多来一桌人，是多做成一笔生意，还是门口多了一组等位的人？'],
+ [/乙店|缺人|人手|后厨/,/延迟|退单|积压|等餐|取消|投诉|等待|变慢|超时/,'乙店多接订单可能延长等餐时间。把等待、退单与食材损失连起来，推理会更完整。','乙店即使能让人落座，厨房来不及做菜，顾客会怎样反应？'],
+ [/利润|收益|盈利|毛利|赚/,/让利|折扣|原价|少收|用工|人工|成本|损失/,'对照范文检查，是否把新客的增量贡献和老客领券的让利都算了进去？','试着算一笔账。老客本来就来，领券后少付五元，这五元靠多少新增订单补回来？']
+ ]
+ return '<div class="tip8"><b>从条件推到利润</b>'+points.map(([p,q,n,z])=>{
+ const hit=a.split(/[。！？；\n]/).filter(k=>p.test(k))
+ if(!hit.length)return ''
+ const s=hit.find(k=>q.test(k))||hit[0]
+ return '<p>「'+esc(s.length>85?s.slice(0,85)+'…':s)+'」</p><p>'+(q.test(s)?n:z)+'</p>'
+ }).join('')+'<small>逐句查找相关表述，跨句论证请结合上下文自查。</small></div>'
+}
+function response8(j,r){
+ const h=r.w8||[],a=h.at(-1)
+ if(!a)return ''
+ const x=cases8[j],lines=match8(j,a),first=match8(j,h[0])
+ const names=j===1?['立场与目标','优惠如何生效','甲店 · 满座','乙店 · 缺人','条件变化']:j===7?['论据与结论','暗含前提','其他解释','反例','限定结论']:labels8
+ const delta=names.filter((_,i)=>lines[i]&&!first[i])
+ const target=[1,2,0,3,4].find(i=>!lines[i])
+ const next=target!=null?x[14+target]:x[3]+' 检查你写的每个“所以”，前一句能否支撑它。'
+ const focus=j===1&&/都(应|该|可以|要)发|统一发/.test(a)&&!/不|未必|不能|无需/.test(a)?'如果支持统一发券，试着替反方回答：午市已经满座，新增利润从哪里来？':next
+ return '<section class="feedback8" tabindex="-1"><b>第 '+h.length+' 稿 · 对照解析</b><p class="tip8">改写时先想一问　'+focus+'</p>'+
+ (j===1&&/客单|消费金额|满座|满桌|甲店|座位|坐满|乙店|缺人|人手|后厨|利润|收益|盈利|毛利|赚/.test(a)?coupon8(a):'')+
+ (h.length>1?'<details><summary>首稿与本次对照</summary><div class="pair8"><div>首稿<p>'+esc(h[0])+'</p></div><div>本次<p>'+esc(a)+'</p></div></div><p>'+(delta.length?'本次新增匹配　'+delta.join('、'):'试着找一句比首稿更有说服力的话，说明理由。')+'</p></details>':'')+
+ '<details open><summary>你的原文与原创范文</summary><div class="pair8"><div><b>你的提交</b><p>'+esc(a)+'</p></div><div><b>'+x[0]+'</b>'+x.slice(4,9).map(p=>'<p>'+p+'</p>').join('')+'</div></div></details>'+
+ '<p><b>逐步拆解</b>　按本题关键词定位原句，未匹配也可能是不同表达。仅供自查，不打分。</p>'+
+ names.map((k,i)=>'<details '+(target===i?'open':'')+'><summary>'+ (i+1)+'　'+k+'　<small>'+(lines[i]?'找到相关句':'请自查')+'</small></summary><p>你的表达　'+(lines[i]?esc(lines[i]):'未定位到相关原句')+'</p><p>范文写法　'+x[4+i]+'</p><p class="tip8">'+x[14+i]+'</p></details>').join('')+
+ '<button class="btn outline" type="button" data-w8="edit">回到原稿改写</button></section>'
+}
+function writing7(n){
+ const j=n%10,x=cases8[j],r=track(),[pg,topic,,ask,tip]=sk7[j],has=r.w8?.length
+ const tasks=['应该优先接所有外卖吗？从一小时的收益出发说明取舍。','两家店都该发午市券吗？分别解释对两家店利润的影响，再给出建议。','怎样让老员工愿意带新人？解释原因并提出一条规则。','你赞成回本后才能关店吗？说明哪笔钱该算进决定。','评价店长的判断，说明一次补救如何影响下一次购买。','怎样让速度考核兼顾质量？说明调整的理由。','你支持全面推广吗？写出一个决定成败的条件。',ask,'请从两个不同角度提出采购建议。','负责人该不该继续增产？说明理由。']
+ return '<details class="side6 essay8" data-day8="'+n+'"><summary>写作随练 · '+(j===7?'论证有效性分析':'论说文')+'　'+(has?'✓ 已提交 '+has+' 稿':'选做 · 5 分钟')+'</summary>'+
+ '<small>自编材料　/　先写一段，建议 100–180 字，也可写全文</small><p>'+x[1]+'</p><p><b>'+tasks[j]+'</b></p>'+
+ '<details><summary>卡住了？看《思库》构思提示</summary><p><b>'+topic+'　·　2027 版第 '+(j===1?'11–12':pg)+' 页</b></p><p>'+x[2]+'</p><p>考场落笔　'+tip+'</p><p>'+x[3]+'</p><details><summary>展开五步提纲</summary>'+x.slice(14).map((q,i)=>'<p>'+(i+1)+'　'+q+'</p>').join('')+'</details></details>'+
+ '<textarea id="sk7" rows="5" aria-label="我的随练作答" placeholder="先说你的判断，再写为什么。">'+esc(r.sk7||'')+'</textarea><div class="pb"><button type="button" class="btn primary" data-w8="submit">'+(has?'提交改写，再对照':'提交，查看范文与解析')+'</button><span role="status">'+(r.sk7||'').trim().length+' 字 · 仅保存在本机</span></div>'+response8(j,r)+'</details>'
+}
+document.addEventListener('input',e=>{
+ if(e.target.id!=='sk7')return
+ track().sk7=e.target.value;save()
+ e.target.closest('.essay8').querySelector('[role=status]').textContent=lost?'存储不可用':e.target.value.trim().length+' 字 · 草稿已保存'
+})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-w8]');if(!b)return
+ const el=b.closest('.essay8'),t=el.querySelector('textarea'),a=t.value.trim(),r=track(),msg=el.querySelector('[role=status]')
+ if(b.dataset.w8==='edit'){t.focus();t.scrollIntoView({block:'center'});return}
+ if(Number(el.dataset.day8)!==which())return toast('日期已变，请重新打开随练')
+ if((a.match(/[\u3400-\u9fff]/g)||[]).length<6){msg.textContent='先用中文写出你的判断和理由，再提交。';t.focus();return}
+ r.w8??=[]
+ if(a===r.w8.at(-1)){msg.textContent='内容与上次相同，已显示上次解析。';el.querySelector('.feedback8').scrollIntoView();return}
+ r.sk7=t.value;r.w8.push(a);save()
+ const y=el.querySelector('details').open
+ el.outerHTML=writing7(which())
+ const q=$('.essay8');q.open=true;q.querySelector('details').open=y
+ const f=q.querySelector('.feedback8');f.focus({preventScroll:true});f.scrollIntoView({block:'start'})
+})
 function widget(){
  const dt=viewDay||d, st=db.history[dt]||{time:{}},p=ledger(st)
  const a=Object.entries(p).filter(x=>x[1]>0&&labels[x[0][0]]&&kinds.includes(x[0].slice(1))).sort((x,y)=>y[1]-x[1])
@@ -1220,7 +1288,7 @@ function syncView(){
 function header(p){
  const nav=[['home','home','今日学习'],['errors','err','错题本'],['progress','chart','学习进度']]
  return `<header><div class="wrap top flex">
- <button type="button" class="brand flex" data-action="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk5OGJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3NDFkOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMyIgZmlsbD0idXJsKCNhKSIvPgo8cGF0aCBmaWxsPSIjZGZkYmZmIiBkPSJNOSAxNnExMCAxIDE0IDZ2MTVxLTUtNS0xNC02eiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTI1IDIxbDE0LTd2MTdxLTEwIDItMTQgNnpNMTMgMTJsMjUtMy0xNSAxMHoiLz4KPHBhdGggZmlsbD0iI2NlYzdmZiIgZD0iTTIyIDE2bDE2LTctMTUgMTB6Ii8+Cjwvc3ZnPgo=" width="38" height="38" alt="">研习室<span>MBA V6.1 · 基础篇</span></button>
+ <button type="button" class="brand flex" data-action="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk5OGJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3NDFkOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMyIgZmlsbD0idXJsKCNhKSIvPgo8cGF0aCBmaWxsPSIjZGZkYmZmIiBkPSJNOSAxNnExMCAxIDE0IDZ2MTVxLTUtNS0xNC02eiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTI1IDIxbDE0LTd2MTdxLTEwIDItMTQgNnpNMTMgMTJsMjUtMy0xNSAxMHoiLz4KPHBhdGggZmlsbD0iI2NlYzdmZiIgZD0iTTIyIDE2bDE2LTctMTUgMTB6Ii8+Cjwvc3ZnPgo=" width="38" height="38" alt="">研习室<span>MBA V6.2 · 基础篇</span></button>
  <nav>${nav.map(([url,icon,text])=>`<button type="button" data-action="${url}" ${url===p?'class="active" aria-current="page"':''}>${ic(icon)}${text}</button>`).join('')}</nav>
  <button class="profile flex" data-action="profile">
  <span class="avatar">研</span>我的 ${ic('down',15)}</button></div></header>${lost?'<div class="notice">本机存储不可用，请使用允许保存数据的普通浏览窗口。</div>':''}`
@@ -1735,7 +1803,7 @@ function goal53(){
  const p=pl()
  if(!p)return ''
  const [m,l,w,e]=p.targets
- return `<div class="goal53"><div class="school531"><span>${esc(String(p.school||"MBA"))} · 2028 年 12 月</span><small>V6.1</small></div>
+ return `<div class="goal53"><div class="school531"><span>${esc(String(p.school||"MBA"))} · 2028 年 12 月</span><small>V6.2</small></div>
  <h2>初试目标 <strong>${m+l+w+e}</strong> / 300 <button type="button" id="break531" aria-label="查看备考节奏与分数拆解">分数拆解 ›</button></h2>
  <div class="parts53"><b>管综 ${m+l+w}</b><span>数学 ${m} · 逻辑 ${l} · 写作 ${w}</span><b>英语二 ${e}</b></div></div>`
 }
@@ -1957,7 +2025,7 @@ function render(keep=false){
    $('.analysis').ontoggle=e=>{if(e.target.open)box.scrollTop+=e.target.getBoundingClientRect().top-box.getBoundingClientRect().top-6}
   }
  }else if($('#status'))$('#status').onchange=e=>{status=e.target.value;render()}
- document.title=(studyMode?nm(q.code)+' · '+(hide6(q)?'独立判断':q.title):p==='errors'?'错题本':p==='progress'?'学习进度':'MBA V6.1')+' | 研习室'
+ document.title=(studyMode?nm(q.code)+' · '+(hide6(q)?'独立判断':q.title):p==='errors'?'错题本':p==='progress'?'学习进度':'MBA V6.2')+' | 研习室'
  if(!keep)window.scrollTo(0,0)
 }
 function submit(q,p){
