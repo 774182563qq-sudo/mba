@@ -15,7 +15,7 @@
 #ww6{width:100%;min-height:110px;display:block;margin:10px 0}
 .ask[data-ink]{touch-action:none;user-select:none;-webkit-user-select:none}
 .ink60{background:#e5d9ff}.ink61{background:#cdeafe}.ink62{background:#ffdfb0}
-</style><title>研习室 · MBA V6.3</title>
+</style><title>研习室 · MBA V6.4</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="研习室">
@@ -462,6 +462,9 @@ nav{gap:14px}nav button{font-size:.87rem}nav .ic{display:none}
 .w9 #count9{color:#56499a;font-size:15px}.w9 .feedback8{scroll-margin-top:16px}
 @media(max-width:930px){.w9 .cols9{gap:12px}.w9 .card9{padding:16px}.w9 .padhead{padding:7px;flex-wrap:wrap}.w9 .padhead strong{font-size:14px}.w9 .padhead .ic{display:none}.w9 .padhead button .ic{display:block}}
 @media(max-width:740px){.w9 .cols9,.w9 .pair8{grid-template-columns:100%}.w9 .btn,.strip9 .btn{font-size:14px;padding:8px 11px}.w9 h1{font-size:22px}.strip9{padding:15px}.w9 .row9{gap:6px}}
+</style><style>.start10{margin:14px 0;background:#f0efff}.boost10 .cols9{grid-template-columns:1fr 1fr;align-items:stretch}.boost10 .row9,#lang10 .row9{margin:10px 0}.boost10 .goal10{color:#6548c9;font-size:18px}.boost10 .btn{padding:9px 13px}.boost10 .card9{padding:20px 23px}.boost10 .card9 p{font-size:16px}.boost10 details{margin-top:14px}.probe10{padding:12px;background:#f4f2ff;border-radius:12px;margin:14px 0}.probe10 .btn{min-height:42px;padding:8px 14px;margin-top:6px}.probe10 [aria-pressed=true]{background:#6444cf;color:white}.question .tip8{padding:10px 13px;background:#f2f0ff;border-radius:10px}#lang10 table{border-collapse:collapse;width:100%}#lang10 td{border:1px solid #dbd9ea;padding:8px}#lang10 tr:first-child{background:#f0effc;font-weight:600}#lang10 textarea{font-size:18px;line-height:1.7}#cross10 input{width:100%;margin:12px 0}#wordResult10{margin-top:14px}.boost10 .card9{overflow-wrap:anywhere}
+@media(max-width:800px){.boost10 .cols9{grid-template-columns:100%}.boost10 .card9{padding:16px}.boost10 .btn{font-size:14px;min-height:44px}}
+#forecast10{position:sticky;top:68px;padding:12px;background:#efeafe;color:#4b378d;border-radius:10px;z-index:2;text-align:center}#forecast10 b{font-size:20px}.slider10{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0 0}.slider10 input[type=range]{flex-basis:100%;min-height:34px;width:100%;padding:0;margin:0;accent-color:#6643cb;touch-action:pan-y}.slider10 b{font-size:15px}
 </style></head><body><div id="app"><p style="padding:36px;text-align:center">正在打开研习室… 若长时间停留，请检查浏览器是否启用了 JavaScript。</p></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <noscript>当前预览不支持交互。请将这份 HTML 保存到电脑，用 Chrome、Edge 或 Safari 打开。</noscript><script>
 (()=>{'use strict';
@@ -736,7 +739,7 @@ function pair(v){
 }
 function mark(q,input){
  let v=clean(input)
- if(q.choices)return /^[0-4]$/.test(v)&&Number(v)<q.choices.length?Number(v)===q.key:null
+ if(q.choices)return /^[0-6]$/.test(v)&&Number(v)<q.choices.length?Number(v)===q.key:null
  if(q.unit&&v.endsWith(q.unit))v=v.slice(0,-q.unit.length).trim()
  const p=pair(v),k=pair(q.key)
  return p?p[0]*k[1]===p[1]*k[0]:null
@@ -1128,7 +1131,7 @@ function finished7(n,c,night=false){
 function tasklist7(n,rows,english){
  const ready=['m','e','l'].filter(c=>finished7(n,c))
  const row=(c,body)=>!ready.includes(c)||showDone7?body:''
- const label=ready.length===3?'今日三科已完成':'还剩 '+(3-ready.length)+' 科'
+ const label=ready.length===3?'基础课表已完成':'基础课表还剩 '+(3-ready.length)+' 科'
  return '<div class="sum7"><b>'+label+'</b>'+ready.map(c=>'<s>✓ '+labels[c]+'</s>').join('')+(ready.length?planButton('archive',showDone7?'收起已完成':'查看已完成'):'')+'</div><div class="flow52">'+row('m',rows[0])+row('e',english)+row('l',rows[1])+'</div>'
 }
 function timer7(){
@@ -1416,7 +1419,7 @@ function tick(){
  return
  }
  const st=stats(db,d);add(st,run,n)
- tickAt+=n*1000;time6(n);if(run[0]==="w"&&$("#desk9"))elapsed9(n)
+ tickAt+=n*1000;time6(n);time10(n);if(run[0]==="w"&&$("#desk9"))elapsed9(n)
  if(t-lastSave>=4000){save();lastSave=t}
  paintTime()
 }
@@ -1451,7 +1454,7 @@ function syncView(){
 function header(p){
  const nav=[['home','home','今日学习'],['errors','err','错题本'],['progress','chart','学习进度']]
  return `<header><div class="wrap top flex">
- <button type="button" class="brand flex" data-action="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk5OGJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3NDFkOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMyIgZmlsbD0idXJsKCNhKSIvPgo8cGF0aCBmaWxsPSIjZGZkYmZmIiBkPSJNOSAxNnExMCAxIDE0IDZ2MTVxLTUtNS0xNC02eiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTI1IDIxbDE0LTd2MTdxLTEwIDItMTQgNnpNMTMgMTJsMjUtMy0xNSAxMHoiLz4KPHBhdGggZmlsbD0iI2NlYzdmZiIgZD0iTTIyIDE2bDE2LTctMTUgMTB6Ii8+Cjwvc3ZnPgo=" width="38" height="38" alt="">研习室<span>MBA V6.3 · 基础篇</span></button>
+ <button type="button" class="brand flex" data-action="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk5OGJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3NDFkOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMyIgZmlsbD0idXJsKCNhKSIvPgo8cGF0aCBmaWxsPSIjZGZkYmZmIiBkPSJNOSAxNnExMCAxIDE0IDZ2MTVxLTUtNS0xNC02eiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTI1IDIxbDE0LTd2MTdxLTEwIDItMTQgNnpNMTMgMTJsMjUtMy0xNSAxMHoiLz4KPHBhdGggZmlsbD0iI2NlYzdmZiIgZD0iTTIyIDE2bDE2LTctMTUgMTB6Ii8+Cjwvc3ZnPgo=" width="38" height="38" alt="">研习室<span>MBA V6.4 · 基础篇</span></button>
  <nav>${nav.map(([url,icon,text])=>`<button type="button" data-action="${url}" ${url===p?'class="active" aria-current="page"':''}>${ic(icon)}${text}</button>`).join('')}</nav>
  <button class="profile flex" data-action="profile">
  <span class="avatar">研</span>我的 ${ic('down',15)}</button></div></header>${lost?'<div class="notice">本机存储不可用，请使用允许保存数据的普通浏览窗口。</div>':''}`
@@ -1966,7 +1969,7 @@ function goal53(){
  const p=pl()
  if(!p)return ''
  const [m,l,w,e]=p.targets
- return `<div class="goal53"><div class="school531"><span>${esc(String(p.school||"MBA"))} · 2028 年 12 月</span><small>V6.3</small></div>
+ return `<div class="goal53"><div class="school531"><span>${esc(String(p.school||"MBA"))} · 2028 年 12 月</span><small>V6.4</small></div>
  <h2>初试目标 <strong>${m+l+w+e}</strong> / 300 <button type="button" id="break531" aria-label="查看备考节奏与分数拆解">分数拆解 ›</button></h2>
  <div class="parts53"><b>管综 ${m+l+w}</b><span>数学 ${m} · 逻辑 ${l} · 写作 ${w}</span><b>英语二 ${e}</b></div></div>`
 }
@@ -1979,7 +1982,7 @@ function home(){
  <section class="hero"><div class="herotext">
  <h1>${hello}</h1><p class="dailycheer">${dailyCheer(day())}</p>
  <div class="metrics flex">${metrics.map(([ico,label,v,unit])=>`<div class="flex">${ic(ico,19)}<span>${label}</span><strong>${v}</strong>${unit}</div>`).join('')}</div></div>${goal53()}</section>
- ${panel()}${summary9()}${planner()}${evening5()}<section class="revbox paper flex"><div class="rmark">${ic('repeat',26)}</div><div><h3>错题复练</h3>
+ ${banner10()}${panel()}${summary9()}${planner()}${evening5()}<section class="revbox paper flex"><div class="rmark">${ic('repeat',26)}</div><div><h3>错题复练</h3>
  <p>${n?'有 '+n+' 道错题可以复练，答对后将安排下次复习。':all?'今天的复练已完成，可到错题本查看下次安排。':'今天暂无待复练的错题，答错的题会自动收录。'}</p></div>
  ${link(n?'review':'errors',n?'开始复练':'查看错题本','btn outline')}</section>
  ${footer()}</main>`
@@ -1994,7 +1997,7 @@ function errors(){
  return `<main class="wrap inner">
  <div class="pagehead flex"><div><h1>错题本</h1><p>共 ${ids.length} 道 · 待复练 ${n} 道 · 已掌握 ${ids.filter(id=>!db.errors[id].next).length} 道</p></div>
  ${n?link('review',ic('repeat')+'开始复练（'+n+'）','btn primary'):link('rule',ic('help',18)+'复练规则','btn outline')}</div>
- ${summary9(true)}<div class="tabs flex"><div class="flex">${[['','全部'],...courses.map(s=>[s.code,s.short])].map(([k,t])=>link('filter:'+k,t,filter===k?'chosen':'')).join('')}</div>
+ ${langDue10().length?'<div class="strip9">英语主观题待复练 '+langDue10().length+openLang10(langDue10()[0],true)+'</div>':''}${summary9(true)}<div class="tabs flex"><div class="flex">${[['','全部'],...courses.map(s=>[s.code,s.short])].map(([k,t])=>link('filter:'+k,t,filter===k?'chosen':'')).join('')}</div>
  <label><select id="status" aria-label="复练状态">${[['all','全部状态'],['due','待复练'],['later','已安排'],['done','已掌握']].map(([k,t])=>`<option value="${k}" ${status===k?'selected':''}>${t}</option>`).join('')}</select>${ic('down',16)}</label></div>
  ${list.length?`<div class="paper list">${list.map(id=>{
  const r=db.errors[id],q=bank[id]
@@ -2012,7 +2015,7 @@ function progressView(){
  const best=Math.max(90,...dates.map(k=>total(db.history[k]||{time:{}})/60))
  return `<main class="wrap inner"><div class="pagehead flex"><div><h1>学习进度</h1>${group6(b6("stats","单题耗时与薄弱点")+b6("hub","数逻训练"))}<p>${dateText(d,true)}　${weekday(d)} · 北京时间</p></div>${link('home',ic('book',18)+'今日课程','btn outline')}</div>
  <section class="paper stats flex">${[['今日学习',mins(total(st)),' 分钟'],['今日完成',Object.keys(st.ids).length,' 题'],['今日作答正确率',st.count?Math.round(st.correct/st.count*100)+'%':'—',''],['累计学习',days.length,' 天']].map(([a,b,c])=>`<div><p>${a}</p><strong ${a==='今日学习'?'id="dailyTime"':''}>${b}</strong> ${c}</div>`).join('')}</section>
- ${summary9()}<section class="paper statbox"><h2>基础班 · 随堂练习</h2>${['m','l'].map(c=>{let a=Object.keys(db.first||{}).filter(k=>k.startsWith(c+'b'));return '<p>'+labels[c]+'　已练 '+a.length+' / 60　首答正确 '+a.filter(k=>db.first[k]).length+' 题</p>'}).join('')}<p>原题卡已填 ${Object.values(db.paper5||{}).reduce((n,r)=>n+Object.keys(r).length,0)} / ${keys5.join('').length} 题</p></section>${panel()}<div class="twocol"><section class="paper statbox"><h2>今天的课后复习</h2>${['m','e','l'].map(c=>{let u=db.pin5?.[c]??Math.min(72,offset()),ids=c==='e'?deck(offset()):row5(u)[+(c==='l')].map(x=>c+'n'+x),r=db.night5?.[offset()]||{};return '<p>'+labels[c]+'　答对 '+ids.filter(x=>r[x]).length+' / '+ids.length+'</p>'}).join('')}${btn5('backnight','去复习')}</section><section class="paper statbox"><h2>近 7 天学习时长</h2>
+ ${banner10()}${summary9()}<section class="paper statbox"><h2>基础班 · 随堂练习</h2>${['m','l'].map(c=>{let a=Object.keys(db.first||{}).filter(k=>k.startsWith(c+'b'));return '<p>'+labels[c]+'　已练 '+a.length+' / 60　首答正确 '+a.filter(k=>db.first[k]).length+' 题</p>'}).join('')}<p>原题卡已填 ${Object.values(db.paper5||{}).reduce((n,r)=>n+Object.keys(r).length,0)} / ${keys5.join('').length} 题</p></section>${panel()}<div class="twocol"><section class="paper statbox"><h2>今天的课后复习</h2>${['m','e','l'].map(c=>{let u=db.pin5?.[c]??Math.min(72,offset()),ids=c==='e'?deck(offset()):row5(u)[+(c==='l')].map(x=>c+'n'+x),r=db.night5?.[offset()]||{};return '<p>'+labels[c]+'　答对 '+ids.filter(x=>r[x]).length+' / '+ids.length+'</p>'}).join('')}${btn5('backnight','去复习')}</section><section class="paper statbox"><h2>近 7 天学习时长</h2>
  <div class="hist">${dates.map(k=>{const sec=total(db.history[k]||{time:{}});return `<div><span>${mins(sec)}</span><i style="height:${Math.max(1,sec/60/best*78)}%"></i><label>${k===d?'今天':k.slice(5).replace('-','/')}</label></div>`}).join('')}</div>
  <p class="sub">单位为分钟。当天学习满 1 分钟或提交 1 次答案，即计入学习天数。</p></section></div>
  <p class="note">完成题数按当天做过的不同题目统计。正确率包含当天全部提交和复练，共 ${st.count} 次，答对 ${st.correct} 次。</p>${footer()}</main>`
@@ -2060,7 +2063,7 @@ function describe(id){
  return {text:choice?w+' 选释义\n'+pickOrder.map((p,k)=>'ABCD'[k]+'. '+p[1]).join('\n'):mode==='hear'?'听写 · 词表第 '+(i+1)+' 词'+(done?' '+w:''):g+' → 拼写英文',v,done,h:choice?['先回想一个常见搭配。','比较各选项的词性和动作对象。']:['先听慢读，分音节复述。','写首尾音，再补中间元音。'],key:w+' · '+g,steps:[f+' — '+h,en,cn],trap:choice&&picked>=0&&pickOrder[picked][0]!==w?'刚才选的是 '+pickOrder[picked].join(' · '):'留意搭配中的词形变化。拼写时核对 '+w.split('').join(' · '),variant:['遮住上方，按中文搭配写英文。'+h,f,en+' '+cn]}
  }
  const q=bank[id],a=result?.input??db.draft[route()[0]+id]??'',g=getGuide(q)
- return {text:[q.passage,q.ask,q.source?'题意概述 · '+abstracts[id]+'\n'+q.url+'（请按此卷题号核对，无法读取时请让我附原题截图）':q.choices?.map((o,i)=>'ABCDE'[i]+'. '+o).join('\n')||q.unit].filter(Boolean).join('\n'),v:a!==''&&q.choices?'ABCDE'[+a]+' · '+q.choices[a]:a,done:!!result,h:g.slice(0,2),steps:bridges[q.id]?[q.steps[0],bridges[q.id],...q.steps.slice(1)]:q.steps,trap:q.trap,variant:g.slice(2),key:q.choices?'ABCDE'[q.key]+' · '+q.choices[q.key]:q.key+(q.unit||'')}
+ return {text:[q.passage,q.ask,q.source?'题意概述 · '+abstracts[id]+'\n'+q.url+'（请按此卷题号核对，无法读取时请让我附原题截图）':q.choices?.map((o,i)=>'ABCDEFG'[i]+'. '+o).join('\n')||q.unit].filter(Boolean).join('\n'),v:a!==''&&q.choices?'ABCDEFG'[+a]+' · '+q.choices[a]:a,done:!!result,h:g.slice(0,2),steps:bridges[q.id]?[q.steps[0],bridges[q.id],...q.steps.slice(1)]:q.steps,trap:q.trap,variant:g.slice(2),key:q.choices?'ABCDEFG'[q.key]+' · '+q.choices[q.key]:q.key+(q.unit||'')}
 }
 function coach(id){
  const o=describe(id)
@@ -2069,7 +2072,7 @@ function coach(id){
  if(!o.done)html+='<p>先独立想一步，写下已知条件和卡住的地方。提交后再看解析。</p><button class="btn primary" data-hint="0">提示 1 · 审题</button>'
  else html+='<p>你的作答　'+esc(o.v||'已查看')+'</p><b>审题</b><p>'+esc(o.h[0])+'</p><b>思路</b><p>'+esc(o.h[1])+'</p><b>分步推导</b><ol>'+o.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p><b>核对　</b>'+esc(o.key)+'</p><p><b>易错点　</b>'+esc(o.trap)+'</p><div class="re43"><b>变式复练 · 自编</b><p>'+esc(o.variant[0])+'</p><input id="try43" aria-label="变式答案" placeholder="先写答案，再核对"><button class="btn primary" data-check43>核对变式</button><button data-vhint>给我讲这题 · 提示</button><p id="vh43"></p><p id="out43" role="status"></p></div>'
  showModal(o.done?'给我讲这题':'想不下去时再点',html+'<button class="btn outline" data-copy="'+id+'">复制题目与作答</button><p>复制后回到当前对话粘贴。手写部分可另附截图。</p></div>')
- const hint=k=>{const btn=modal.querySelector('[data-hint]');btn.onclick=()=>{if(tag6(bank[id])){ctx6(bank[id]).hint=true;save()}btn.insertAdjacentHTML('beforebegin','<p>'+esc(o.h[k])+'</p>');if(k)btn.remove();else{btn.textContent='提示 2 · 找思路';hint(1)}}}
+ const hint=k=>{const btn=modal.querySelector('[data-hint]');btn.onclick=()=>{if(tracked10(bank[id])){ctx6(bank[id]).hint=true;save()}btn.insertAdjacentHTML('beforebegin','<p>'+esc(o.h[k])+'</p>');if(k)btn.remove();else{btn.textContent='提示 2 · 找思路';hint(1)}}}
  if(!o.done)hint(0)
  else{
  $('[data-vhint]').onclick=()=>{$('#vh43').textContent='先圈出变式中发生变化的条件，再回看上方思路。'+(id==='word'?'先回忆搭配里的核心词。':id==='line'?'先尝试划出主语与动作。':o.h[1]);$('[data-vhint]').disabled=true}
@@ -2101,7 +2104,7 @@ document.addEventListener('click',async e=>{
  }
 })
 
-function lesson(q){if(q.base5)return '<p>'+q.rule+'</p>'+side6(q)+pages5(q)
+function lesson(q){if(q.boost)return '<p>'+q.rule+'</p>';if(q.base5)return '<p>'+q.rule+'</p>'+side6(q)+pages5(q)
  const b=getCourse(q.code).blocks[q.i]
  return `<div class="lesson"><ol>${b.lesson.map(t=>`<li>${t}</li>`).join('')}</ol><div class="example"><strong>举个例子</strong><p>${b.example}</p></div></div>`
 }
@@ -2111,14 +2114,14 @@ function content(p,q){
  const review=p==='redo',answer=result?.input??db.draft[p+q.id]??''
  const options=q.choices?`<div class="options" role="group" aria-label="单项选择">${q.choices.map((choice,i)=>{
  const checked=String(i)===answer
- return `<button type="button" class="option ${checked?'selected':''} ${result&&checked?(result.ok?'yes':'no'):''}" data-choice="${i}" aria-pressed="${checked}" ${result?'disabled':''}><span>${'ABCDE'[i]}</span><div>${choice}</div></button>`
+ return `<button type="button" class="option ${checked?'selected':''} ${result&&checked?(result.ok?'yes':'no'):''}" data-choice="${i}" aria-pressed="${checked}" ${result?'disabled':''}><span>${'ABCDEFG'[i]}</span><div>${choice}</div></button>`
  }).join('')}</div>`:`<div class="answerline flex"><input aria-label="你的答案" id="numeric" autocomplete="off" placeholder="${q.form==='数字'?q.unit==='%'?'填写百分号前的数字':'请输入答案':'可填分数或小数'}" inputmode="${q.form==='数字'?'decimal':'text'}" maxlength="40" value="${esc(answer)}" ${result?'disabled':''}><b>${q.unit}</b></div>`
  return `<div class="qhead flex"><div class="flex"><span class="tag">${review?'错题复练':q.level}</span><small>${q.source?'历年真题':'自编题'}</small></div>${link('notes',ic('book',17)+'考点回顾','aslink')}</div>
- <div class="titleline">${hide6(q)?'独立判断':q.title}</div>${tag6(q)?tools6(q):''}${promptHTML(q)}${options}${tail6(q)}<div id="input-error" role="alert"></div>${result?feedback(q):''}`
+ <div class="titleline">${hide6(q)?'独立判断':q.title}</div>${tracked10(q)?tools6(q):''}${promptHTML(q)}${!result&&q.boost?probe10(q):''}${options}${tail6(q)}<div id="input-error" role="alert"></div>${result?feedback(q):''}`
 }
 const reasons=['概念不清','读漏条件','计算失误','推理方向','词义不熟','其他','不会起步','基数选错','单位混淆','必要与充分颠倒','范围扩大','另有他因','干扰项误选','时间不足']
 function feedback(q){
- const r=db.errors[q.id],key=q.choices?'ABCDE'[q.key]+' · '+q.choices[q.key]:q.key+' '+q.unit
+ const r=db.errors[q.id],key=q.choices?'ABCDEFG'[q.key]+' · '+q.choices[q.key]:q.key+' '+q.unit
  const info=r?r.next?due(r,d)?'已收进错题本，可立即复练。':'下次复练安排在 '+dateText(r.next)+'。':'已完成全部间隔复练。':''
  return `<div class="feedback ${result.ok?'good':'bad'}" role="status"><strong>${ic(result.ok?'ok':'repeat')} ${result.ok?'答对了':'这次答错了'}</strong>${info?`<div>${info}</div>`:''}</div>
  ${post6(q)}<details class="analysis"><summary>${ic('bulb',18)}<span class="closed">快速核对步骤</span><span class="opened">收起步骤</span>${ic('down',17)}</summary>
@@ -2128,13 +2131,13 @@ function feedback(q){
 function study(p,q){
  const s=getCourse(q.code),rev=p==='redo',intro=p==='learn',per=progress(db,d,s),course=courseStatus(db,s)
  const idx=queue.indexOf(q.id)
- const actionName=q.night&&!rev?'返回课后复习':q.base5&&!rev?'返回课表':rev?idx>=0&&idx+1<queue.length?'下一道错题':'返回错题本':course.finished?'完成本课':q.n===9?'继续练习':[1,2,4].includes(q.n)?'下一节':'下一题'
+ const actionName=q.boost&&!rev?'返回四科提分':q.night&&!rev?'返回课后复习':q.base5&&!rev?'返回课表':rev?idx>=0&&idx+1<queue.length?'下一道错题':'返回错题本':course.finished?'完成本课':q.n===9?'继续练习':[1,2,4].includes(q.n)?'下一节':'下一题'
  const left=intro?'独立作答':result?(mode6(q)?'继续本组':actionName):'提交答案'
  const alt=intro||!result||mode6(q)?'':link('retry','再做一次','btn outline')
- const index=q.night&&!rev?'课后复习':q.base5&&!rev?'随堂练习':rev?`复练 ${Math.max(idx+1,1)} / ${queue.length||1}`:`第 ${q.n+1} / 10 题`
+ const index=q.night&&!rev?'课后复习':q.base5&&!rev?'随堂练习':mode6(q)?'本组 '+(mode6(q).done.length+1)+' / '+mode6(q).ids.length:rev?`复练 ${Math.max(idx+1,1)} / ${queue.length||1}`:`第 ${q.n+1} / 10 题`
  return `<main class="room">
  <div class="roomtop flex">
- <div class="flex land">${link(rev?'errors':q.base5?'home':'catalog',ic(rev?'err':'list',20)+(rev?'错题本':q.base5?'返回首页':'课程目录'),'btn outline')}<h2>${s.name}</h2><span class="barlabel">${rev?'错题复练':q.base5?'基础班':'独立题库'}</span></div>
+ <div class="flex land">${link(rev?'errors':q.boost?'jump:boost':q.base5?'home':'catalog',ic(rev?'err':'list',20)+(rev?'错题本':q.boost?'四科提分':q.base5?'返回首页':'课程目录'),'btn outline')}<h2>${s.name}</h2><span class="barlabel">${rev?'错题复练':q.boost?'专项':q.base5?'基础班':'独立题库'}</span></div>
  <div class="flex counter">${intro?'第 '+(q.i+1)+' 节':index} ${rev||q.base5?'':bar(course.n,10)}</div>
  <div class="flex timer ${paused?'paused':''}">${ic('clock',18)}<b id="clock">${clock(q.night?ledger(stats(db,d))[q.code+'晚间复习']||0:practiceSec(stats(db,d),q.code))}</b><span>${q.night?'/ 40:00':q.base5?'练习':'/ 60:00'}</span>${smallIcon('pause',paused?'play':'pause',paused?'继续计时':'暂停计时')}</div>
  </div>
@@ -2154,7 +2157,7 @@ function render(keep=false){
  if(!keep)result=null
  modal.close()
  pad?.close();pad=null
- if(run[0]==='w'&&$('#desk9')){run='';paused=false}
+ if($('#lang10')||run[0]==='w'&&$('#desk9')){run='';paused=false}
  const before=activeCode;const [p,id]=route(),q=bank[id],studyMode=['learn','study','redo'].includes(p)&&q?.id
  if(studyMode&&p!=='learn'&&!result){
  const prev=db.last43?.[p+id]
@@ -2171,11 +2174,11 @@ function render(keep=false){
   db.course[q.code]={n:q.n,stage:p,d,completed:c.completed||{}}
   save()
  }
- root.innerHTML=header(['errors','redo'].includes(p)?'errors':p==='progress'?'progress':'home')+(p==='write'?studio9(id):studyMode?study(p,q):p==='finish'&&getCourse(id)&&courseStatus(db,getCourse(id)).finished?complete(getCourse(id)):p==='progress'?progressView():p==='errors'?errors():home())
+ root.innerHTML=header(['errors','redo'].includes(p)?'errors':p==='progress'?'progress':'home')+(p==='boost'?hub10():p==='lang'&&/^[0-5]$/.test(id)?lang10(+id):p==='write'?studio9(id):studyMode?study(p,q):p==='finish'&&getCourse(id)&&courseStatus(db,getCourse(id)).finished?complete(getCourse(id)):p==='progress'?progressView():p==='errors'?errors():home())
  if(p==='write'&&$('.pad'))pad=connectPad('essay'+id,db,save,toast,$('#material9').innerHTML)
  if(studyMode){
   const key=p==='learn'?'notes'+q.id:p==='redo'?'redo'+q.id:'work'+q.id
-  pad=connectPad(key,db,save,toast,p==='learn'?lesson(q):promptHTML(q)+(q.choices?'<div class="peekchoices">'+q.choices.map((t,i)=>'<span>'+'ABCDE'[i]+' · '+t+'</span>').join('')+'</div>':''))
+  pad=connectPad(key,db,save,toast,p==='learn'?lesson(q):promptHTML(q)+(q.choices?'<div class="peekchoices">'+q.choices.map((t,i)=>'<span>'+'ABCDEFG'[i]+' · '+t+'</span>').join('')+'</div>':''))
   if(q.code==='l'&&p!=='learn'){
  const marks=ctx6(q).marks||''
  document.querySelectorAll('.question .ask span').forEach((x,i)=>{if(/[012]/.test(marks[i]||''))x.className='ink6'+marks[i]})
@@ -2190,7 +2193,7 @@ function render(keep=false){
    $('.analysis').ontoggle=e=>{if(e.target.open)box.scrollTop+=e.target.getBoundingClientRect().top-box.getBoundingClientRect().top-6}
   }
  }else if($('#status'))$('#status').onchange=e=>{status=e.target.value;render()}
- document.title=(p==='write'?'写作随练':studyMode?nm(q.code)+' · '+(hide6(q)?'独立判断':q.title):p==='errors'?'错题本':p==='progress'?'学习进度':'MBA V6.3')+' | 研习室'
+ document.title=(p==='boost'?'四科提分':p==='lang'?'英语二专项':p==='write'?'写作随练':studyMode?nm(q.code)+' · '+(hide6(q)?'独立判断':q.title):p==='errors'?'错题本':p==='progress'?'学习进度':'MBA V6.4')+' | 研习室'
  if(!keep)window.scrollTo(0,0)
 }
 function submit(q,p){
@@ -2239,7 +2242,7 @@ function profile(){
  <b>写作随练</b><p>作答和改写按题目、阶段单独保存。写作用时计入学习时长，提交次数单独统计，不影响客观题正确率。复练从错题本进入。</p> <b>本机记录</b><p>进度、错题和笔迹保存在当前浏览器。清除网站数据会删除这些记录。换设备时可导出备份，再在新设备导入。</p>
  <div class="flex modal-actions">${link('import','导入备份','btn outline')}${link('export',ic('disk',16)+'导出备份','btn primary')}</div></div>`)
 }
-const inkRE=/^study:ink:essay\d{1,5}-[012]$|^study:ink:(work|redo|notes)[mle](?:[0-8]|[bnx][0-9]{1,2}|t[0-9]{1,2})$/
+const inkRE=/^study:ink:essay\d{1,5}-[012]$|^study:ink:(work|redo|notes)[mle](?:[0-8]|[bnxz][0-9]{1,2}|t[0-9]{1,2})$/
 let imported
 function backup(){
  const files={}
@@ -2316,14 +2319,14 @@ document.addEventListener('click',e=>{
    tick();paused=!paused;tickAt=Date.now()
    el.innerHTML=ic(paused?'play':'pause');el.title=paused?'继续计时':'暂停计时';el.setAttribute('aria-label',el.title);$('.timer').classList.toggle('paused',paused)
    toast(paused?'已暂停计时':'已继续计时');break
-  case 'notes':if(!result&&tag6(q)){ctx6(q).hint=true;save()}showModal(q.title,lesson(q));break
+  case 'notes':if(!result&&tracked10(q)){ctx6(q).hint=true;save()}showModal(q.title,lesson(q));break
   case 'submit':submit(q,p);break
   case 'reason':{
    const r=db.errors[id];r.tag=r.tag===reasons[v]?'':reasons[v]
    document.querySelectorAll('.reasons button').forEach(b=>b.classList.toggle('chosen',b.textContent===r.tag));save();break
   }
   case 'retry':resetDraft(p,id);render();break
-  case 'next':{if(mode6(q))return next6(db.set6);if(q?.base5&&p!=='redo'){show5(chosenDay);if(q.night)$('#night5').scrollIntoView();break}
+  case 'next':{if(mode6(q))return next6(db.set6);if(q?.boost&&p!=='redo'){go('boost');break}if(q?.base5&&p!=='redo'){show5(chosenDay);if(q.night)$('#night5').scrollIntoView();break}
    if(p==='redo'){
     const k=queue.indexOf(id)
     if(k>=0&&queue[k+1])prepareRedo(queue[k+1]);else go('errors')
@@ -2369,7 +2372,7 @@ function priority6(pool){
 const cards6={"m": [["总量看份数和，差量看份数差", "两店销量比3∶5，相差12杯。合计几杯？", "24", "12÷(5−3)求一份", "每份6杯，8份共48杯", "48", "先辨认总量还是差量", "均分18个给3人，每人几个", "6"], ["涨跌都要重新找起点", "价格先涨20%再降20%，原价100元，现价多少元？", "2", "连乘1.2与0.8", "100×1.2×0.8＝96。涨跌同为r时净降r²", "96", "涨后再降的基数已变", "120的10%是多少", "12"], ["问每元投入赚多少用成本，问每元收入赚多少用售价", "进价8元卖12元，销售利润率为百分之几？", "1", "利润除以售价", "4÷12＝1/3，百分数填100/3。按成本算才是50%", "100/3", "分母跟随指标", "进价7元卖10元，利润几元", "3"], ["合做加效率，轮流分段算", "甲6天、乙3天可单独完工，一起做几天？", "12", "把工作量设成6份", "每天分别做1份、2份，6÷3＝2。也可用1÷(1/6＋1/3)", "2", "时间不能直接相加", "半天做完一件，一天做几件", "2"], ["迎面加，同向追赶减", "相距60千米，同向快车80、慢车60千米每小时，快车在后，几小时追上？", "3", "用距离除以速度差", "每小时缩小20千米，60÷20＝3", "3", "方向决定相对速度", "每小时走5千米，3小时走几千米", "15"], ["加水守住盐，蒸发纯水也守住盐", "100克20%盐水加水到250克，浓度为百分之几？", "1", "先求原有盐的质量", "20÷250＝8%。也可按总量扩大2.5倍倒推", "8", "加到和加入含义不同", "200克10%盐水含盐几克", "20"], ["和差看奇数个数，积中有偶就偶", "连续5个奇数和为85，最大数是多少？", "14", "先求中间数", "平均数17，往右两次各加2，最大21", "21", "相邻奇数差2", "比9大的最小奇数", "11"], ["距离不能为负，两侧都要看", "满足丨x−3丨＝5的两根之和是多少？", "8", "从3向左右各走5", "两根8和−2，和为6。关于3对称，和也等于2×3", "6", "别漏负方向", "−7到0的距离", "7"], ["对称相乘用中间数平方减偏差平方", "计算98×102。", "9", "改写成(100−2)(100＋2)", "10000−4＝9996", "9996", "偏差也要平方", "9的平方", "81"], ["两端平方，中间两倍积", "已知x＋y＝9，xy＝14，求x²＋y²。", "5", "从和的平方扣去2xy", "81−28＝53", "53", "和的平方多一个交叉项", "2×3×4是多少", "24"], ["只约因子，先写禁值", "x＝4时，(x²−9)/(x−3)等于多少？", "5", "把分子拆成两因式", "x≠3时可约为x＋3，得7。代入也可算7÷1", "7", "原分母为零时不可约", "x−3为零时x是多少", "3"], ["乘积为零拆两路，别直接除掉未知数", "方程x²−5x＝0有几个不同实根？", "9", "提取公因子x", "x(x−5)＝0，根为0和5", "2", "直接除以x会漏根0", "x＋7＝10，求x", "3"], ["配平方找顶点，先看开口再看范围", "实数x下，−2(x−4)²＋9最大值是多少？", "16", "让平方项取0", "平方非负，乘负数后至多0，x＝4时最大值9", "9", "横坐标4并非最大值", "实数平方的最小值", "0"], ["加减不翻向，乘除负数要翻向", "满足−3x＜9的最小整数x是多少？", "12", "同除以−3并翻向", "x＞−3，最小整数是−2", "-2", "严格不等号不含端点", "−8除以−2得几", "4"], ["n个点之间只有n−1段", "首项5、公差3，第12项是多少？", "9", "数出11个间隔", "5＋11×3＝38", "38", "别多加一次公差", "第1项到第6项有几段", "5"], ["首尾配对，奇数项也能用平均值", "求1＋3＋…＋39。", "5", "先确定共有20项", "项数(39−1)÷2＋1＝20，平均20，总和400。前n个正奇数和为n²", "400", "项数不等于末项", "2和8的平均数", "5"], ["等差每次加，等比每次乘", "细菌起初3个，每小时翻倍，4小时后几个？", "5", "数4轮增长", "3×2⁴＝48，初始是第0小时", "48", "翻倍次数与项数不同", "2的3次方", "8"], ["最长边在直角对面，先认斜边", "直角三角形斜边13，一条直角边5，另一边多长？", "20", "斜边平方减已知直角边平方", "169−25＝144，开方得12。熟记5、12、13", "12", "求短边要做减法", "正数的平方为81，求该数", "9"], ["周长跟长度，面积跟平方", "圆直径扩大到原来的3倍，面积变为原来的几倍？", "21", "比较半径倍数", "πr²中半径变3倍，面积变9倍", "9", "面积和周长变化不同", "直径10的圆半径多少", "5"], ["先纵后横，两个差的方向保持一致", "过(2,5)和(6,1)的直线斜率是多少？", "20", "纵坐标差除以横坐标差", "(1−5)÷(6−2)＝−1。竖直线斜率不存在", "-1", "不能颠倒分子分母", "1−5等于多少", "-4"], ["把斜线补成直角三角形", "点(1,2)到(7,10)的距离是多少？", "19", "横差和纵差分别平方", "√(6²＋8²)＝10。也是3、4、5的两倍", "10", "平方和最后还要开方", "两点横坐标为−1和3，横距多少", "4"], ["底面积管一层，高管层数", "长方体底面3厘米×4厘米，高0.5分米，体积多少立方厘米？", "18", "先把高换成厘米", "高5厘米，3×4×5＝60", "60", "长度统一后再乘", "2分米等于几厘米", "20"], ["任选一种用加，同时完成用乘", "茶有4种、咖啡3种，任选一种饮品再配2种甜点中的一种，几套？", "24", "先合并饮品选项再乘甜点数", "(4＋3)×2＝14", "14", "看清每一步是否必做", "3种茶或2种咖啡任选一款有几种", "5"], ["换位置结果就变，用排列", "6人中选正副组长各一名，不兼任，几种？", "24", "先选正职，再选副职", "6×5＝30。交换职务算新结果", "30", "不能除以2", "6人选走1人还剩几人", "5"], ["交换不变，消掉重复顺序", "6人任选2人参会，不分先后，几种？", "23", "计算有序结果后除以2", "6×5÷2＝15。另法5＋4＋3＋2＋1", "15", "同一对只计一次", "甲乙两人排成一列有几种", "2"], ["先确认每个结果等可能", "掷一枚均匀六面骰，点数大于4的概率是多少？", "26", "列出符合条件的点数", "5、6共两种，2/6＝1/3", "1/3", "大于4不包括4", "偶数点数有几个", "3"], ["至少一次，先算一次都没有", "独立抛均匀硬币3次，至少一次正面的概率是多少？", "25", "用1减全反面的概率", "全反面为1/8，所以答案7/8。逐个枚举也有7种", "7/8", "只有独立时才能直接乘各次概率", "1减去1/4是多少", "3/4"], ["先还原总量，人数多的权重大", "甲组10人均分60，乙组30人均分80，全体均分多少？", "28", "先还原两组总分", "(600＋2400)÷40＝75。也可从60加上20×3/4", "75", "不能直接平均两组均分", "均分80共3人，总分多少", "240"], ["平均看中心，方差看分散", "数据2、4、6的总体方差是多少？", "27", "求各数与均值的差再平方", "均值4，平方偏差4、0、4，总体方差8/3", "8/3", "总体方差除以数据个数", "2、4、6的平均数", "4"], ["纵轴是频率密度时看面积", "样本200个，某组组距5，频率密度0.04，这组有几个？", "25", "用组距乘频率密度", "频率0.2，200×0.2＝40", "40", "频率还要乘总数才是频数", "0.2写成百分之几", "20"]], "l": [["小圈进大圈，别倒推", "所有旗舰店都直营，有直营店不在商场。必然成立的是？", "3", "画出包含关系", "非直营店都不是旗舰店/逆否等价", "所有直营店都是旗舰店/倒推了包含方向", "有旗舰店不在商场/未必是同一批店", "所有店都直营/扩大了范围", "所有猫是动物，动物必是猫吗", "否"], ["定义逐条打勾，留意同时与任选", "达标当且仅当毛利率≥50%且评分≥4。哪家达标？", "9", "逐项核对门槛", "50%、4/两个等号都允许", "49%、5/毛利不够", "60%、3/评分不够", "只知评分5/缺毛利数据", "两项都要满足，缺一项能过吗", "否"], ["所有都的否定是有些不", "所有店都盈利的准确否定是？", "4", "找最小反例", "至少一家不盈利/一个反例就够", "所有店都亏损/要求过强", "有店盈利/可以同时真", "多数不盈利/无须多数", "一个反例能推翻全称吗", "是"], ["有些表示至少一个，不排除全部", "有些员工是讲师。必然成立的是？", "0", "锁定两个集合的交集", "有些讲师是员工/同一人具备两种身份", "有员工不是讲师/可能全是", "所有讲师均为员工/扩大数量", "只有一名员工是讲师/未给上限", "有些允许全体满足吗", "是"], ["矛盾不能同真也不能同假", "哪句与“没有人迟到”矛盾？", "2", "同时检查同真和同假", "至少一人迟到/正好否定无人", "全员迟到/部分迟到时两句都假", "有人准时/可同真", "无人早退/换了话题", "两句可同假，还是矛盾命题吗", "否"], ["只要A就B，A是触发器", "只要下雨就闭园。已闭园，能确定什么？", "6", "区分触发条件与结果", "无法确定是否下雨/闭园可有别因", "一定下雨/肯后推前", "一定没雨/下雨也符合", "没雨一定开园/否前推否后", "A推出B，B能反推A吗", "否"], ["只有A才B，缺A就没有B", "只有通过培训才能值班。甲已值班。哪项必真？", "5", "从实际发生的结果反推门槛", "甲通过了培训/值班推出已培训", "培训合格必值班/必要当充分", "甲未受训/与门槛冲突", "所有人都已值班/扩大范围", "只有A才B，B能推出A吗", "是"], ["先换位再同时取否", "若下单则留痕。等价的是？", "5", "取逆否命题", "未留痕就未下单/换位并双否", "留痕就下单/仅换位", "未下单就不留痕/仅双否", "下单就不留痕/改变结果", "逆否命题和原命题等价吗", "是"], ["串起同一中间项", "签约必审核，审核必登记。未登记能推出？", "7", "先串联再逆否", "未签约/签约必登记", "已审核/与未登记冲突", "已签约/会推出登记", "登记必签约/箭头反向", "A到B且B到C，能从A到C吗", "是"], ["否定同时成立，只需至少一项失败", "并非甲乙都入选。哪句等价？", "10", "把否定分配到两项", "至少一人未入选/允许都落选", "都没入选/过强", "恰好一人落选/漏掉都落选", "两人都入选/与题干矛盾", "甲没选，能否定两人都选吗", "是"], ["至少一个，允许两个", "甲乙至少一人出差。甲出差了，乙呢？", "11", "列出允许的组合", "无法确定/甲单独与两人都行", "必出差/甲单独也行", "必不出差/两人都行", "两人都不能出差/违反下限", "至少一个允许两个吗", "是"], ["恰好一个，同时限制上下限", "甲乙恰好一人值班。甲值班。可推出？", "10", "用人数上限排除", "乙不值班/一个名额已满", "乙值班/超过上限", "两人都休息/违反下限", "乙不确定/忽略恰好", "恰好一人能两人都来吗", "否"], ["先落唯一位置，再占位排除", "甲乙丙各占一格。乙在2，甲不在1。谁在3？", "13", "先填唯一确定的格子", "甲/只剩3可用", "乙/乙在2", "丙/丙只能在1", "无法确定/两步可定", "3个位置占掉1个，还剩2个吗", "是"], ["早于只给方向，不给相邻", "甲在乙前，丙也在乙前，三人无并列。必真的是？", "12", "画出共同终点", "乙最后/两人都在乙前", "甲最早/丙可更早", "丙最早/甲可更早", "甲丙相隔一人/乙必须最后", "在前必定紧挨吗", "否"], ["只有两组时两次异组等于同组", "分成两组，甲乙异组，乙丙异组。必真的是？", "15", "固定乙再分配另一组", "甲丙同组/两人只能去另一组", "甲丙异组/需要第三组", "三人同组/违反异组", "无法确定/忽略只有两组", "三组里两次异组必同组吗", "否"], ["先扣必选，再分余位", "甲乙丙丁恰选两人，甲必选，乙入选则丙也入选。谁必不选？", "17", "尝试占用剩余名额", "乙/会同时带入丙而超员", "甲/题设必选", "丙/甲丙可行", "丁/甲丁可行", "剩一个位置能同时放两人吗", "否"], ["一对矛盾占掉一个真名额", "三句话恰一真。甲说下雨，乙说没下雨，丙说刮风。必然怎样？", "4", "先圈互相矛盾的两句话", "没刮风/丙必须假", "下雨/甲乙真假未知", "没下雨/乙可以假", "刮风/将出现两真", "一对矛盾一定有一句真吗", "是"], ["矛盾出现在哪不重要，要推翻起始假设", "选甲必选乙，选乙必选丙，甲丙不能同选。谁必不选？", "8", "假设选甲并推到底", "甲/选甲会同时选丙", "乙/只选乙丙可行", "丙/只选丙可行", "三人都不选/乙丙可选", "假设A推出矛盾，可否定A吗", "是"], ["找被支持的主张，别把证据当结论", "因为排队太久且投诉增加，所以门店应增开窗口。结论是？", "24", "区分理由与建议", "应增开窗口/是要说服读者接受的主张", "排队太久/理由一", "投诉增加/理由二", "窗口越多越好/过度推断", "因为后面通常是理由吗", "是"], ["因果削弱，寻找同时发生的变化", "换包装后销量增长，经理归功于包装。哪项最削弱？", "20", "找能独立解释增长的因素", "同期全场半价/价格也能拉动销量", "包装获设计奖/没有提供替代原因", "顾客喜欢新包装/略微支持", "包装成本增加/成本与销量不同", "削弱一定要证明结论为假吗", "否"], ["谁先发生，谁可能是原因", "常参加培训的店业绩好，据此说培训提高业绩。哪项最支持反向因果？", "19", "核对获得培训的先决条件", "只有先达业绩线才获培训名额/业绩影响参训", "培训免费/不说明方向", "讲师资深/可能支持原说法", "培训内容多/不说明先后", "相关就能断定因果吗", "否"], ["先看谁没机会被问到", "在会员群调查后断言所有顾客满意，最大漏洞是？", "22", "比对样本与结论的范围", "没覆盖非会员/遗漏目标人群", "问卷排版整齐/无关", "调查用了两天/时长本身不能说明偏差", "人数为偶数/与代表性无关", "样本很大就一定有代表性吗", "否"], ["找两组之间另一个关键差别", "甲店培训后比未培训的乙店销量高，哪项最削弱培训有效的判断？", "19", "检查两组原本是否可比", "甲店此前销量就高出同样幅度/原有差距足以解释", "同一品牌/增强可比性", "两店同天统计/控制时间", "两店售价相同/控制价格", "没有基线可能误判效果吗", "是"], ["数量等于比例乘总量", "差评率由4%降到3%，订单从1000增到2000。差评数怎样变？", "28", "还原前后绝对数量", "增加20条/40变60", "减少10条/沿用了旧分母", "不变/忽略总量变化", "无法确定/两期分母均已知", "分母翻倍时比例降数量可能升吗", "是"], ["补上证据与主张之间的联系", "新流程能缩短出餐时间。哪项最支持？", "22", "找同条件下的效果证据", "随机分组的同类订单使用新流程更快/直接比较目标", "广告更多/未比较速度", "店长喜欢/态度不等于效果", "设备更贵/投入不等于结果", "支持需要提高可信度吗", "是"], ["必要假设取反后原论证失去支撑", "仅凭线上报名100人就断定现场至少有100名报名者到场。每人限报一次。需要假设？", "6", "逐一否定候选条件", "没有报名者缺席/缺一人便不足100", "场地豪华/简陋也能到齐", "人人坐地铁/可换交通方式", "另有游客/游客不是报名者", "取反后论证仍成立，是必要条件吗", "否"], ["类比要比影响结果的关键条件", "写字楼早餐店热卖，想在社区照搬。最应先比较？", "22", "找影响早餐需求的相似点", "早高峰客流与购买习惯/直接影响需求", "店招字体/装饰关联弱", "门牌数字/无关", "店长姓氏/无关", "表面相似能保证效果一样吗", "否"], ["保留两事实，找能同时解释的条件", "订单增加但总收入下降，哪项最能解释？", "23", "拆成订单量乘客单价", "平均客单价降幅足够大/抵消数量增长", "客单价不变/收入应增加", "客单价上涨/收入应增加", "订单实际下降/否定了题干", "解释题可直接否定已知现象吗", "否"], ["同一个词，先核对统计口径", "总营收提高就能证明每家店营收都提高。问题在哪？", "23", "对照整体与个体", "把整体增长当成个体都增长/有些店可能下降", "所有店必降/走向另一个极端", "没有介绍门头/无关", "总营收不能计算/可以统计", "全体合计与每个个体相同吗", "否"], ["问题两种答案应把结论推向不同方向", "促销增加销售额，所以利润也增加。最该追问？", "19", "比较问题的两种相反回答", "新增毛利能否覆盖新增费用/决定利润增减，假定其他不变", "海报颜色/未说明财务影响", "店长年龄/无关", "活动名称/无关", "问题正反回答都无影响，有评价价值吗", "否"]]}
 const logs6=()=>db.logs6??=[]
 const tag6=q=>q&&['m','l'].includes(q.code)
-const topic6=q=>q?.j6??(q?.base5?+q.id.slice(2)%30:null)
+const topic6=q=>q?.j6??(q?.boost?null:q?.base5?+q.id.slice(2)%30:null)
 const card6=q=>cards6[q.code]?.[topic6(q)]
 const shuffle6=a=>{a=a.slice();for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const b6=(a,t,on=false)=>'<button type="button" class="btn '+(on?'primary':'outline')+'" data-six="'+a+'">'+t+'</button>'
@@ -2410,7 +2413,7 @@ const side6=(q,inline=false)=>{
  return '<details class="side6"><summary>'+(c==='m'?'巧记 · 易混公式':'换个说法 · 易错点')+'</summary><p><b>'+a[0]+'</b></p>'+(c==='l'&&theory6[j-5]?'<p>'+theory6[j-5]+'</p>':'')+'<p>'+topics[c][j][3]+'</p><p>对照 · '+other[2]+'　'+other[3]+'</p>'+group6(b6('pre:'+q.id,'补基础')+b6('step:'+c+'x'+j,'只练第一步')+b6('try:'+c+'x'+j,'独立变式',true)+refs.map(r=>b6('try:'+r.id,'2015 · 第'+r.num+'题')).join(''))+'</details>'
 }
 const mode6=q=>db.set6?.ids?.[db.set6.pos]===q?.id&&route()[0]==='study'&&db.set6?.ids?db.set6:null
-function hide6(q){return !result&&tag6(q)&&(!!mode6(q)||route()[0]==='redo'||q.night)}
+function hide6(q){return !result&&tracked10(q)&&(!!mode6(q)||route()[0]==='redo'||q.night)}
 function start6(ids,seconds=0){
  const set=db.set6={ids,pos:0,left:seconds||null,done:[],skip:[]}
  ids.forEach(id=>{if(db.last43)delete db.last43["study"+id]});enter6(set)
@@ -2422,7 +2425,7 @@ function finish6(s){
  db.lastSet6={n:s.ids.length,ok:s.done.filter(x=>x.ok).length,passed:s.done.length,miss:s.ids.filter(id=>!s.done.some(x=>x.id===id&&x.ok))}
  delete db.set6;save();go('home')
  const r=db.lastSet6
- showModal('本组复盘','<h3>答对 '+r.ok+' / '+r.n+'　未答 '+(r.n-r.passed)+'</h3><p>先检查跳过的题，再回看失分。看过提示或没把握的题，已单独安排复练。</p>'+group6(r.miss.filter(id=>bank[id]).map(id=>b6('try:'+id,bank[id].title)).join('')+b6('stats','查看用时与薄弱点')))
+ showModal('本组复盘','<h3>答对 '+r.ok+' / '+r.n+'　未答 '+(r.n-r.passed)+'</h3><p>先检查跳过的题，再回看失分。看过提示或没把握的题，已单独安排复练。</p>'+group6(r.miss.filter(id=>bank[id]).map(id=>b6('try:'+id,bank[id].title)).join('')+(s.ids[0][0]==='e'?nav10():b6('stats','查看用时与薄弱点')+nav10())))
 }
 function next6(s,skip=false){
  const id=s.ids[s.pos]
@@ -2440,39 +2443,39 @@ function flag6(q,why){
  db.errors[q.id]={count:old?.count||0,last:d,next:d,stage:0,tag:why,wrong:old?.wrong||'',soft:true}
 }
 function record6(q,ok,p){
- if(!tag6(q))return
- const h=ctx6(q,p),s=mode6(q),v={id:q.id,sec:h.sec,hint:!!h.hint,ok,d,conf:h.conf||'',slow:h.sec>(db.limit6||120)}
+ if(!tracked10(q))return
+ const h=ctx6(q,p),s=mode6(q);check10(q,h);const v={probe:h.probe,id:q.id,sec:h.sec,hint:!!h.hint,ok,d,conf:h.conf||'',slow:h.sec>(db.limit6||120)}
  logs6().push(v);if(logs6().length>3000)logs6().shift()
  h.n=logs6().length-1
- if(ok&&(v.hint||v.conf&&v.conf!=='确定'))flag6(q,v.hint?'借助提示':v.conf)
+ if(ok&&unstable10(v))flag6(q,v.probe===false?'依据有误':v.hint?'借助提示':v.conf)
  if(s&&!s.done.some(row=>row.id===q.id))s.done.push(v)
  save()
 }
 function time6(n){
  const [p,id]=route(),q=bank[id]
- if(!tag6(q)||result||!['study','redo'].includes(p))return
+ if(!tracked10(q)||result||!['study','redo'].includes(p))return
  ctx6(q).sec+=n
  const s=mode6(q)
  if(s?.left){s.left=Math.max(0,s.left-n);if($('#left6'))$('#left6').textContent=clock(s.left)
  if(!s.left){delete db.set6;queueMicrotask(()=>finish6(s))}}
 }
 function tools6(q){
- if(!tag6(q))return ''
+ if(!tracked10(q))return ''
  const a=card6(q),s=mode6(q)
- return (s?'<p class="tag6">混合练习　'+(s.done.length+1)+' / '+s.ids.length+(s.left?'　剩余 <b id="left6">'+clock(s.left)+'</b>':'')+'</p>':'')+(!result&&q.code==='l'?group6(['条件','事实','限制','清除'].map((t,i)=>b6('mark:'+i,t)).join('')):'')
+ return (s?'<p class="tag6">本组进度　'+(s.done.length+1)+' / '+s.ids.length+(s.left?'　剩余 <b id="left6">'+clock(s.left)+'</b>':'')+'</p>':'')+(!result&&q.code==='l'?group6(['条件','事实','限制','清除'].map((t,i)=>b6('mark:'+i,t)).join('')):'')
 }
 function tail6(q){
- if(!tag6(q))return controls(q.id)
+ if(!tracked10(q))return controls(q.id)
  if(result)return ''
  const s=mode6(q)
- return group6((q.source?'':'<button class="btn outline" data-help="'+q.id+'">卡住了 · 分步提示</button>')+(card6(q)?b6('pre:'+q.id,'补基础'):'')+(s?b6('skip','先跳过')+b6('finish','结束本组'):''))
+ return group6((q.source||q.boost?'':'<button class="btn outline" data-help="'+q.id+'">卡住了 · 分步提示</button>')+(card6(q)?b6('pre:'+q.id,'补基础'):'')+(s?b6('skip','先跳过')+b6('finish','结束本组'):''))
 }
 function post6(q){
- if(!tag6(q))return ''
+ if(!tracked10(q))return ''
  const h=ctx6(q),a=card6(q),j=topic6(q),t=logs6()[h.n]
- return '<section class="post6"><b>'+q.title+'</b>　'+(t?.id===q.id?clock(h.sec)+(h.hint?' · 用过提示':'')+(t.slow?' · 待提速':'')+group6(['确定','犹豫','蒙对'].map(x=>b6('conf:'+x,x,h.conf===x)).join('')):'')+
+ return '<section class="post6">'+(q.boost?probe10(q):'')+'<b>'+q.title+'</b>　'+(t?.id===q.id?clock(h.sec)+(h.hint?' · 用过提示':'')+(t.slow?' · 待提速':'')+group6(['确定','犹豫','蒙对'].map(x=>b6('conf:'+x,x,h.conf===x)).join('')):'')+
  (db.errors[q.id]?.count>=2&&a&&!result.ok?'<p>这题已错两次，先检查前置知识。</p>'+b6('pre:'+q.id,'基础诊断',true):'')+(q.why6?'<details class="side6" '+(!result.ok?'open':'')+'><summary>逐项排除 · 答案 '+letters6[q.key]+'</summary>'+q.why6.map((v,i)=>'<p class="'+(i===q.key?'right6':'')+'">'+letters6[i]+'　'+v+'</p>').join('')+'</details>':'')+
- (a?'<p><b>'+(q.code==='m'?'下手方法':'辨析')+'</b>　'+a[0]+'</p>'+ (q.code==='m'&&q.id.includes('x')?'<p>'+a[4]+'</p>':'')+side6(q)+(!mode6(q)?group6(b6('try:'+q.code+(q.id.includes('x')?'b'+(30+j):'x'+j),'换一道独立练',true)+b6('pre:'+q.id,'基础回溯')):''):'')+'<details class="side6"><summary>同类例题与讲解</summary>'+controls(q.id)+'</details></section>'
+ (a?'<p><b>'+(q.code==='m'?'下手方法':'辨析')+'</b>　'+a[0]+'</p>'+ (q.code==='m'&&q.id.includes('x')?'<p>'+a[4]+'</p>':'')+side6(q)+(!mode6(q)?group6(b6('try:'+q.code+(q.id.includes('x')?'b'+(30+j):'x'+j),'换一道独立练',true)+b6('pre:'+q.id,'基础回溯')):''):'')+(q.boost?'<p>'+q.steps.join(' ')+'</p>'+nav10():'<details class="side6"><summary>同类例题与讲解</summary>'+controls(q.id)+'</details>')+'</section>'
 }
 function missed6(){
  const last=new Map()
@@ -2488,13 +2491,13 @@ function training6(){
  '<h3>考场与复盘</h3>'+group6(b6('mock','2015 管综 · 55 题模考')+b6('week','每周一案 · 数逻写')+b6('stats','用时与薄弱点')+b6('speed','提速复练'))+'<small>开始新组会替换上组进度，已提交的答题记录保留。模考独立保存。</small>')
 }
 function stats6(){
- const l=missed6(),slow=l.filter(v=>v.ok&&v.slow),weak={}
- for(let x of l)if(!x.ok||x.hint||['犹豫','蒙对'].includes(x.conf)){
+ const l=missed6().filter(x=>bank[x.id].code!=='e'),slow=l.filter(v=>v.ok&&v.slow),weak={}
+ for(let x of l)if(!x.ok||unstable10(x)){
  const q=bank[x.id],key=q.code+q.title
  ;(weak[key]??=[]).push(q)}
  const a=Object.values(weak).sort((a,b)=>b.length-a.length)
  showModal('单题用时 · 每题取最近一次', ['m','l'].map(c=>{let t=l.filter(x=>bank[x.id].code===c)
- return '<h3>'+labels[c]+' · '+t.length+' 题</h3><p>独立答对且未超时 '+t.filter(x=>x.ok&&!x.hint&&!x.slow&&!['蒙对','犹豫'].includes(x.conf)).length+'　答错 '+t.filter(x=>!x.ok).length+'　提示 '+t.filter(x=>x.hint).length+'　平均 '+(t.length?Math.round(t.reduce((r,x)=>r+x.sec,0)/t.length):0)+' 秒</p>'}).join('')+
+ return '<h3>'+labels[c]+' · '+t.length+' 题</h3><p>独立答对且未超时 '+t.filter(x=>x.ok&&!x.slow&&!unstable10(x)).length+'　答错 '+t.filter(x=>!x.ok).length+'　提示 '+t.filter(x=>x.hint).length+'　平均 '+(t.length?Math.round(t.reduce((r,x)=>r+x.sec,0)/t.length):0)+' 秒</p>'}).join('')+
  '<p>提速线暂设每题 '+(db.limit6||120)+' 秒，调整后对新作答生效。</p>'+group6([60,90,120,180].map(n=>b6('limit:'+n,n+' 秒',n===(db.limit6||120))).join('')+b6('speed','提速 · '+slow.length))+
  '<h3>优先补这里</h3>'+ (a.length?a.slice(0,8).map(g=>group6(b6('try:'+g[0].id,g[0].title+' · '+g.length+' 题')+(card6(g[0])?b6('pre:'+g[0].id,'补基础'):''))).join(''):'暂无待补项')+
  '<h3>最近作答</h3>'+l.sort((a,b)=>logs6().lastIndexOf(b)-logs6().lastIndexOf(a)).slice(0,20).map(x=>'<p>'+bank[x.id].title+'　'+clock(x.sec)+'　'+(x.ok?'对':'错')+' '+esc(x.conf||'')+(x.hint?' · 提示':'')+(x.slow?' · 超时':'')+'</p>').join(''))
@@ -2572,12 +2575,13 @@ document.addEventListener('click',e=>{
  if(act==='answer')z.a[z.at]=v
  save();return exam6()}
  if(act==='limit'){db.limit6=+v;save();return stats6()}
- if(act==='pre'||act==='step'){if(!result&&tag6(q)&&p!=='learn'){ctx6(q).hint=true;save()}drill6=[];return micro6(v,act==='pre')}
+ if(act==='pre'||act==='step'){if(!result&&tracked10(q)&&p!=='learn'){ctx6(q).hint=true;save()}drill6=[];return micro6(v,act==='pre')}
  if(act==='more')return micro6(drill6.shift(),false)
- if(act==='try'){delete db.set6;resetDraft('study',v);return go('study/'+v)}
+ if(act==='try'){if(db.set6)return showModal('还有一组练习未完成',group6(b6('continue','继续本组')+b6('finish','结算本组')));resetDraft('study',v);return go('study/'+v)}
  if(act==='topics')return showModal(labels[v]+' · 选择专题',topics[v].map((x,i)=>'<div class="topic6"><b>'+x[2]+'</b>'+side6(bank[v+'b'+i])+group6(b6('try:'+v+'b'+i,'基础题')+b6('try:'+v+'b'+(i+30),'变式一')+b6('try:'+v+'x'+i,'变式二'))+'</div>').join(''))
  if(act==='real')return showModal('2015 年 · 原卷对照练习','<p>按原卷题号作答。标签标注关联思路，含原卷参考答案与自编思路提示。</p>'+[...src6].map((x,i)=>{const r=bank[(i<25?'m':'l')+'t'+(i+1)];return '<button class="row5" data-six="try:'+r.id+'">'+(i+1)+'　'+r.title+'</button>'}).join(''))
- if(act==='speed'){const ids=missed6().filter(x=>x.ok&&x.slow).map(x=>x.id);return ids.length?start6(ids,ids.length*(db.limit6||120)):toast('暂无需要提速的题')}
+ if(['speed','mix'].includes(act)&&db.set6)return showModal('还有一组练习未完成',group6(b6('continue','继续本组')+b6('finish','结算本组')))
+ if(act==='speed'){const ids=missed6().filter(x=>bank[x.id].code!=='e'&&x.ok&&x.slow).map(x=>x.id);return ids.length?start6(ids,ids.length*(db.limit6||120)):toast('暂无需要提速的题')}
  if(act==='mix'){
  const a=priority6(pool.filter(x=>x[0]==='m')),b=priority6(pool.filter(x=>x[0]==='l')),both=shuffle6(a.slice(0,5).concat(b.slice(0,5)))
  if(v==='first'){drill6=both.slice(0,5);return micro6(drill6.shift(),false)}
@@ -2604,6 +2608,271 @@ for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])docu
  if(a.dataset.drawing){const t=document.elementFromPoint(e.clientX,e.clientY);if(t?.parentElement===a&&t.tagName==='SPAN')t.className='ink6'+a.dataset.ink}
 })
 
+const choices10=['仅条件（1）充分','仅条件（2）充分','两个条件单独都不充分，联合充分','两个条件各自都充分','两个条件联合起来仍不充分']
+const math10=[
+ ['实数 x 是否一定满足 x＞0？','x²＝9','x³＝27',1,'x 可以是 3 或 −3。','实数范围内 x 只能等于 3。','平方容易丢失符号，奇次方保留正负。'],
+ ['能否确定两种饮品的单价之和？设单价分别为正数 x、y。','2x＋y＝25','x＋2y＝20',2,'如 (10,5) 与 (9,7)，和不同。','如 (10,5) 与 (6,7)，和不同。','两式相加得到 3(x＋y)＝45，和为 15。'],
+ ['整数 n 是否为偶数？','n 能被 6 整除','n² 是偶数',3,'6 的整数倍都是偶数。','奇数的平方为奇数，所以 n 为偶数。','分别判断，两个条件各自都能推出结论。'],
+ ['能否确定实数 x 的值？','x²＝4','|x|＝2',4,'x 可以是 2 或 −2。','同样允许 2 和 −2。','两条信息等价，合用也排除不了任何一个解。'],
+ ['某商品按原价打折，现价为 80 元，能否确定原价？','打八折','比原价至少便宜 10 元',0,'原价为 80÷0.8＝100 元。','原价 90 元或 100 元均满足，答案不唯一。','第二条只给出范围。第一个条件可以独立求值。'],
+ ['正实数 a、b 是否满足 a＞b？','a＋b＝10','a＞5',2,'(4,6) 和 (6,4) 都可。','(6,7) 和 (6,4) 都可。','联合后 b＝10−a＜5，而 a＞5，所以 a＞b。']]
+const logic10=[
+ [6,'只有完成培训，才能独立值班。小林已完成培训。以下哪项一定成立？','小林可以独立值班|小林不能独立值班|尚不能确定小林能否独立值班|未培训也能独立值班|完成培训与独立值班等价',2,'独立值班 → 培训。已培训只是满足门槛，可能还需要通过考核。','肯定必要条件，推不出前件。'],
+ [7,'只要通过复核，系统就发送通知。系统没有发送通知。以下哪项一定成立？','没有通过复核|已经通过复核|复核尚未开始|已通过但通知晚到|无法判断是否通过',0,'通过 → 通知。否定后件，推出未通过。','未通过不代表从未开始复核。'],
+ [8,'若甲入选，则乙和丙都入选。只有丁入选，丙才能入选。已知丁未入选，能推出什么？','乙未入选|甲已入选|乙丙都未入选|甲未入选|至少甲乙之一入选',3,'甲 → 丙 → 丁。丁未入选，逆推丙、甲未入选。','乙可以独立入选，不能连带排除。'],
+ [17,'从甲乙丙丁中恰选两人。若选甲就选乙，若选乙就选丙。谁一定不能入选？','丁|甲|乙|丙|无人可排除',1,'假设甲入选，则乙、丙也入选，至少三人，违反恰选两人。乙丙、丙丁均可行。','归谬要找出与已知限制直接冲突的结果。'],
+ [19,'一家书店本周增设阅读区，销售额较上周上升。经理据此认定，增设阅读区是增长的主要原因。哪项最能削弱？','阅读区采用了木制书架|几位读者称赞座椅|书店营业时间没变|其他城市也有阅读区|本周新增一笔学校团购，剔除这笔后销售额与上周持平，团购早在上月就已签订',4,'学校团购在增设前已确定，且恰好可以解释全部新增销售额。','另有他因要能解释结果，不能只说还有别的变化。'],
+ [25,'工厂计划仅靠缩短包装时间来缩短产品从投料到出厂的总用时。以下哪项是这一推断所必需的假设？','包装原本最费时|包装节省的时间不会全部被后续等待抵消|工人都喜欢新设备|生产成本必然降低|其他工序也必须提速',1,'否定 B。若省下的时间全部变成等发车的时间，总用时就不会缩短。','必要假设经不起否定，包装不一定是最慢的一环。'],
+ [24,'某图书馆延长开放时间后到馆人数上升。以下哪项最能支持延时是主因？','同期新增了大量图书|其他图书馆面积相近|许多新增读者只在延长时段到馆，且此前因下班晚无法到馆|图书管理员更忙了|延时增加电费',2,'新增读者在旧时段来不了，新时段才有机会到馆，解释了人数为何变多。','增加成本或工作量没有解释人数变化。'],
+ [21,'某应用仅调查了连续付费三年以上的用户，九成满意。团队据此认定全部注册用户中至少九成满意。最直接的问题是什么？','调查没有覆盖流失用户和新用户，受访者可能更满意|调查不是每月进行|问题太少|没有与另一款应用比较|未公布应用开发成本',0,'留下且长期付费的人可能更认可产品。样本不能直接代表所有注册用户。','先看结论覆盖的人，再看调查问到的人。']]
+const texts10=[
+ '① A city library extended its evening hours in May. ② Visits rose by 20 percent, but the number of different visitors barely changed. ③ Many regular readers simply came more often. ④ The library now plans to ask people who have never used it what keeps them away.',
+ '① A factory replaced paper instructions with short videos. ② New workers made fewer mistakes during their first week. ③ By the end of the month, however, both groups performed equally well. ④ The manager kept the videos because experienced staff now spent less time explaining basic tasks.',
+ '① A town made bus rides free for a month. ② Passenger numbers rose, but traffic did not fall. ③ Most new passengers had previously walked or cycled. ④ For many drivers, buses still stopped too far from their workplaces.'
+]
+const eng10=[
+ [0,'What mainly explains the rise in visits?','More tourists arrived.|Existing readers visited more often.|The library opened a new branch.|More people registered.',1,3,'regular readers 对应 existing readers。次数增加，人数几乎不变。'],
+ [0,'Who will the library contact next?','Its most frequent readers.|All evening visitors.|People who have not used the library.|New staff members.',2,4,'never used it 是限定范围的关键，排除所有已到馆的人。'],
+ [1,'When was the advantage in accuracy most apparent?','During the first week.|At the end of the month.|After one year.|Before the videos appeared.',0,2,'fewer mistakes 是准确度更高。第三句说明这种差距没有一直保持。'],
+ [1,'Why did the manager keep the videos?','They attracted new workers.|They removed the need for training.|They guaranteed lasting improvements.|They saved experienced workers time.',3,4,'because 后给出保留视频的直接原因。不要把起初的好处当成最后的决策理由。'],
+ [2,'Why did extra bus passengers have little effect on road traffic?','Drivers travelled more often.|Many had not been driving in the first place.|The trial was cancelled.|The town raised fares.',1,3,'新乘客大多来自步行或骑车的人，未替代开车出行。'],
+ [2,'What still discouraged many drivers from taking buses?','The cost of tickets.|A lack of seats.|The distance from stops to work.|An increase in cycling.',2,4,'too far from their workplaces 对应 distance。距离障碍没有因免费而消失。']]
+const titles10=['Make progress visible','Reduce the first step','Test yourself before looking','Study with a partner','Review after a delay','Change your surroundings','Protect a fixed time']
+const heading10=[
+ ['If a whole chapter feels impossible, promise to read just one paragraph. Once the book is open, it is often easier to continue.',1,'从整章缩小到一段，核心是降低开始的难度。'],
+ ['Close the book and write down what you remember. Then open it and check what you missed. This tells you more than reading a page twice.',2,'先回忆，再看书核对。没有强调隔了几天。'],
+ ['Put a small mark on a calendar each time you finish a task. The growing line of marks shows how far you have come.',0,'日历上的标记使进步看得见。这里没有规定每天几点学习。'],
+ ['You may remember a rule perfectly just after class. Return to it two days later, when recalling it takes a little effort.',4,'two days later 点出延迟复习。']]
+const cloze10=[
+ ['The café attracted more customers. ___, its profits fell because the cost of milk rose sharply.','Therefore|However|Similarly|Besides',1,'顾客增加与利润下降形成反差，选转折。'],
+ ['The team tested the new menu in one shop ___ introducing it across the city. The test results would determine whether to go ahead.','despite|until|before|without',2,'测试结果决定是否推广，所以测试在推广之前。'],
+ ['The evidence was too limited to ___ a firm conclusion. More data were needed.','support|replace|ignore|prevent',0,'support a conclusion 表示支持结论。证据不足，因此还需数据。'],
+ ['The machine saved an hour a day, allowing staff to ___ more time to training.','avoid|reduce|remove|devote',3,'devote time to doing 是固定搭配，把时间投入到某事。'],
+ ['Customers could return items free of charge. As a ___, more people were willing to try the service.','rule|result|matter|choice',1,'后一句描述免费退货的结果，as a result 表示因此。']]
+const packs10={}
+function put10(group,c,title,ask,choices,key,steps,trap,extra={}){
+ const i=(packs10[group]??=[]).length,id=c+'z'+Object.keys(bank).filter(x=>x.startsWith(c+'z')).length
+ bank[id]={id,code:c,n:800+Number(id.slice(2)),i:0,base5:true,boost:true,level:'专项',title,ask,choices:typeof choices==='string'?choices.split('|'):choices,key,steps,trap,rule:trap,...extra}
+ packs10[group].push(id)
+}
+math10.forEach(([p,a,b,k,x,y,z])=>put10('conditions','m','条件充分性判断',p+'<br>（1）'+a+'<br>（2）'+b,choices10,k,['单看（1）　'+x,'单看（2）　'+y,z],'只用一条时，遮住另一条。都不充分时再联合。',{parts:[k===0||k===3,k===1||k===3],plain:p+' （1）'+a+' （2）'+b}))
+logic10.forEach(([j,p,a,k,x,y],i)=>put10(i<4?'chain':'argument','l',topics.l[j][2],p,a,k,[x,y],'先辨认题目要求，再对照条件。',{j6:j}))
+eng10.forEach(([i,p,a,k,ev,x])=>put10('read','e','阅读 · 证据定位',p,a,k,['定位第 '+ev+' 句。',x],'把主语、时间和限定词逐一核对。',{passage:texts10[i],ev}))
+heading10.forEach(([p,k,x])=>put10('heading','e','新题型 · 小标题','Choose the best heading.',titles10,k,[x,'找能概括整段的标题，不能只凭一个相同的词。'],'标题要覆盖整段。',{passage:p}))
+cloze10.forEach(([p,a,k,x])=>put10('cloze','e','完形 · 语境填空',p,a,k,[x,'代回原句，检查语义和搭配。'],'先看空格两边的关系。'))
+packs10.realE=examSet.e.map(x=>'et'+x[0])
+packs10.realM=Array.from({length:10},(_,i)=>'mt'+(16+i))
+packs10.realL=Array.from({length:5},(_,i)=>'lt'+(26+i))
+const tracked10=q=>tag6(q)||q?.code==='e'&&(q.boost||q.source)
+const unstable10=x=>x.hint||x.conf==='犹豫'||x.conf==='蒙对'||x.probe===false
+function probe10(q){
+ const h=ctx6(q),opt=q.parts?['充分','不充分']:['①','②','③','④']
+ if(!q.ev&&!q.parts)return ''
+ if(result)return '<p class="tip8">'+(h.probe===undefined?'未填写判断依据。':h.probe?'依据核对通过。':'依据有误，已加入复练。')+' '+(q.ev?'证据在第 '+q.ev+' 句。':q.parts.map((v,i)=>'（'+(i+1)+'）'+(v?'充分':'不充分')).join('，'))+'</p>'
+ return '<div class="probe10"><small>选填 · '+(q.ev?'先点出支持答案的一句':'先分开判断，再选最终答案')+'</small>'+Array.from({length:q.parts?2:1},(_,i)=>'<div class="row9">'+(q.parts?'条件 '+(i+1):'证据')+opt.map((v,k)=>'<button class="btn outline" data-probe="'+i+'-'+k+'" aria-pressed="'+(h.picks?.[i]===k)+'">'+v+'</button>').join('')+'</div>').join('')+'</div>'
+}
+function check10(q,h){
+ if(q.ev||q.parts){
+ const keys=q.ev?[q.ev-1]:q.parts.map(v=>v?0:1)
+ h.probe=keys.some((v,i)=>h.picks?.[i]!==undefined&&h.picks[i]!==v)?false:keys.every((v,i)=>h.picks?.[i]===v)?true:undefined
+ }
+}
+const free10=[
+ ['小作文','邀请信','You are Li Ming. Invite an exchange student to a campus book swap. Explain when and where it will take place, how to join and why it is worth attending. Write about 100 words.','写明邀请目的|时间地点齐全|说明如何参加和参加的好处|称呼、落款和语气恰当',`Dear Alex,
+
+I am writing to invite you to our campus book swap. It will take place in the library garden from 2 to 4 p.m. this Saturday.
+
+To join us, simply bring a book you have enjoyed and leave it at the welcome desk. You will receive a ticket that you can exchange for another book. There will also be a short discussion where you can share your favorite story and meet students from different departments.
+
+Please let me know by Friday if you can come. I would be happy to show you around.
+
+Yours sincerely,
+Li Ming`],
+ ['大作文','图表描述','A college surveyed 500 students about their main way of getting to campus. Describe the changes, give possible reasons and make a comment in about 150 words.','写明对象、年份和主要趋势|至少一组准确的数据对比|区分数据事实和推测|提出与趋势相关的建议',`The table shows how 500 students travelled to campus in two different years. In 2022, half of the students took the bus, while only 20 percent cycled. By 2025, the share of cyclists had doubled to 40 percent, overtaking the bus as the most popular choice. The proportion of students who walked fell slightly, from 30 to 25 percent.
+
+Several factors may explain this shift. For students who live near campus, cycling may be faster than waiting for a bus during the morning rush. Safer bike lanes could also have encouraged students to ride. The figures alone, however, cannot tell us which factor mattered most.
+
+The college could ask students what difficulties they face on their way to class. If parking is a common concern, adding bicycle racks near teaching buildings would be a practical response to the change.`],
+ ['翻译','转折与范围','Although the new timetable allowed the library to stay open longer, it did little to help students who lived far from campus. By the time their evening classes ended, the last bus home had already left.','译出让步关系|没有漏掉住得远这一限定|did little 译为帮助不大|交代末班车先开走','虽然新时间表延长了图书馆的开放时间，但这对住得离学校很远的学生帮助不大。等他们上完晚课，回家的末班车早已开走。'],
+ ['翻译','比较与否定','What surprised the researchers was not the number of people who enrolled in the course, but how few of them returned after the first week. Those who stayed were more likely to have set a specific goal before they began.','找准令研究者意外的事|保留前后对比|译出第一周后回来的人很少|more likely 没有译成一定','让研究者意外的并非报名人数，而是第一周过后，回来继续上课的人竟然这么少。坚持下来的人更有可能在开课前就定下了明确目标。'],
+ ['小作文','建议信','You are Li Ming. Write an email to the library director. Describe a problem with study rooms, suggest two changes and explain their benefits. Write about 100 words.','说明问题|两条可执行的建议|解释每条建议的好处|语气礼貌并署名',`Dear Director,
+
+I am writing to suggest two changes to the study room booking system. Students often find that all the rooms have been booked, even when several of them are empty.
+
+First, could the library send a reminder an hour before each booking? This would give students time to cancel if their plans have changed. Second, I suggest releasing rooms that are still empty fifteen minutes after the reserved time. Other students could then use them without waiting for the next session.
+
+Thank you for considering these suggestions. I hope they will help more students find a quiet place to study.
+
+Yours sincerely,
+Li Ming`],
+ ['大作文','静态图表','A survey asked 400 students to name their main reason for joining a campus club. Describe the figures, discuss possible explanations and give your view in about 150 words.','写明样本和调查问题|比较最大项与其他选项|没有把占比写成时间变化|结合数据给出具体建议',`The chart presents the main reasons why 400 students joined a campus club. Making friends was the most common answer, chosen by 45 percent of the students. Learning a skill came second at 35 percent. The remaining 20 percent joined mainly to relax. Together, the first two groups accounted for four out of every five respondents.
+
+One possible explanation is that students often leave familiar social circles when they enter college. A club gives them a chance to meet people with similar interests. It can also offer practical experience that is hard to gain in a lecture hall. For example, members of a photography club can learn from each other during weekend trips.
+
+In my view, clubs should design activities that serve both purposes. A small group project can help new members develop a skill while giving them a natural reason to talk to one another.`]]
+const freeState10=i=>(db.lang10??={})[i]??={}
+const langDue10=()=>free10.map((_,i)=>i).filter(i=>db.lang10?.[i]?.due&&db.lang10[i].due<=d)
+function freeCount10(i,a){return free10[i][0]==='翻译'?size9(a)+' 字':(a.match(/[A-Za-z0-9]+(?:['’-][a-zA-Z]+)*/g)||[]).length+' 词 · 约 '+(free10[i][0]==='大作文'?150:100)+' 词'}
+function lang10(i){
+ const [k,t,p,checks,ex]=free10[i],r=freeState10(i),h=r.h||[],last=h.at(-1),blind=r.due&&r.due<=d&&h.length===r.base
+ const table=i===1?[['方式','2022','2025'],['Bus','50%','35%'],['Bicycle','20%','40%'],['Walking','30%','25%']]:i===5?[['Reason','Share'],['Making friends','45%'],['Learning a skill','35%'],['Relaxing','20%']]:null
+ return '<main class="wrap w9 essay8" id="lang10">'+back10()+'<section class="card9 paper"><div class="bar9"><h1>英语二 · '+k+' / '+t+'</h1><small>AI 自编'+(k==='翻译'?'短段':'题')+' · 自查练习</small></div><div class="cols9"><div><div id="source10"><p lang="en">'+p+'</p>'+(table?'<table>'+table.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>':'')+'</div><p class="tip8">'+(k==='翻译'?'先找主干，再补修饰和连接关系。':k==='大作文'?'先写数据事实，再讨论原因，最后写建议。':'圈出收信人和题目要求完成的每一项任务。')+'</p></div><div>'+
+ (blind&&!r.blank?'<p>已到复练日。上次作答已保存，这次独立写一遍。</p>'+b10('blank','开始复练',true):
+ '<textarea rows="10" id="en10" aria-label="英语二作答" placeholder="'+(k==='翻译'?'写下中文译文':'Write your answer here…')+'">'+esc(r.text||'')+'</textarea><div class="bar9"><small id="count10">'+freeCount10(i,r.text||'')+'</small>'+b10('hand','提交并对照',true)+'</div><div class="row9">'+b10('copy','复制题目与作答')+b10('pause','计时 · '+clock(r.sec||0))+'</div><small role="status">'+(lost?'存储不可用，请复制正文':'输入自动计时 · 本机存稿')+'</small>')+'</div></div></section>'+
+ (!blind&&last?'<section class="paper card9 feedback8" tabindex="-1"><h2>第 '+h.length+' 稿 · 逐项检查</h2>'+checks.split('|').map((v,j)=>'<label><input type="checkbox" data-encheck="'+j+'" '+(last.check?.[j]?'checked':'')+'>'+v+'</label>').join('')+'<div class="pair8"><div><b>我的作答</b><p>'+esc(last.a)+'</p></div><div><b>AI 参考'+(k==='翻译'?'译文':'范文')+'</b><p>'+esc(ex)+'</p></div></div>'+
+ (h.length>1?'<details><summary>回看前 '+(h.length-1)+' 稿</summary>'+h.slice(0,-1).map((v,j)=>'<p>第 '+(j+1)+' 稿</p><p style="white-space:pre-wrap">'+esc(v.a)+'</p>').join('')+'</details>':'')+
+ '<p>自查结果不折算为考试分数。'+(r.due?'下次复练 '+esc(r.due):'')+'</p><div class="row9">'+b10('edit','回到原稿')+b10('again','明天再练')+(r.due&&r.due<=d&&h.length>r.base?b10('pass',r.step===2?'已掌握':'通过 · '+(r.step?7:3)+' 天后再练',true):'')+back10()+'</div></section>':'')+'</main>'
+}
+function time10(n){
+ if(!$('#lang10'))return
+ const r=freeState10(+route()[1]);r.sec=(r.sec||0)+n
+ const b=$('[data-b10=pause]');if(b)b.textContent=(run?'暂停 ':'计时 · ')+clock(r.sec)
+}
+document.addEventListener('input',e=>{
+ if(!e.target.closest('#lang10'))return
+ const t=e.target,i=+route()[1],r=freeState10(i)
+ if(t.id==='en10'){
+ r.text=t.value
+ if(!run&&!r.manual)switchRun('e自编题')
+ $('#count10').textContent=freeCount10(i,t.value);time10(0)
+ }else if(t.dataset.encheck!=null)(r.h.at(-1).check??={})[t.dataset.encheck]=t.checked
+ save();if(lost&&$('#lang10 [role=status]'))$('#lang10 [role=status]').textContent='本机存储不可用，请复制正文'
+})
+async function freeAct10(k){
+ const i=+route()[1],r=freeState10(i),t=$('#en10')
+ if(k==='pause'){r.manual=!!run;switchRun(run?'':'e自编题');time10(0);return}
+ if(k==='edit'){t.focus();return}
+ if(k==='copy'){
+ const a=$('#source10').innerText+'\n'+t.value
+ try{await navigator.clipboard.writeText(a);toast('已复制')}catch{showModal('长按复制','<textarea rows="10" style="width:100%">'+esc(a)+'</textarea>')}return
+ }
+ if(k==='blank'){if(r.text?.trim()&&r.h.at(-1)?.a!==r.text.trim())r.h.push({a:r.text});r.base=r.h.length;r.blank=true;r.text='';r.sec=0;r.manual=false;save();render(true);$('#en10').focus();return}
+ if(k==='hand'){
+ let a=t.value.trim()
+ if(free10[i][0]==='翻译'?!/[\u3400-\u9fff]{3}/.test(a):(a.match(/[A-Za-z]+/g)||[]).length<5)return toast('请先写出一句完整的作答')
+ if(!r.blank&&r.h?.at(-1)?.a===a){$('.feedback8').scrollIntoView();return}
+ switchRun('');(r.h??=[]).push({a,d});r.manual=false;r.blank=false
+ }else if(k==='again'){r.due=plus(d,1);r.step=0;r.base=r.h.length}
+ else if(k==='pass'){r.step++;r.due=r.step>=3?null:plus(d,r.step===1?3:7);r.base=r.h.length}
+ save();render(true);$('.feedback8')?.scrollIntoView()
+}
+const b10=(k,t,on=false)=>'<button class="btn '+(on?'primary':'outline')+'" data-b10="'+k+'">'+t+'</button>'
+const nav10=(t='四科提分',on=false)=>link('jump:boost',t,'btn '+(on?'primary':'outline'))
+const back10=()=>nav10('← 四科提分')
+function pending10(c){return reviewList(db,d,c)}
+function meta10(c){
+ const l=missed6().filter(x=>bank[x.id].code===c),due=pending10(c)
+ const slow=l.filter(x=>x.ok&&x.slow&&!unstable10(x)&&!db.errors[x.id]?.next).map(x=>x.id)
+ const unsure=l.filter(x=>x.ok&&unstable10(x)).length
+ return {l,due,slow,unsure}
+}
+function next10(c){
+ const {due,slow}=meta10(c)
+ if(due.length)return b10('redo:'+c,'复练 '+Math.min(3,due.length)+' 题',true)
+ if(c==='e'&&langDue10().length)return openLang10(langDue10()[0],true)
+ if(slow.length)return b10('slow:'+c,'提速 '+Math.min(slow.length,3)+' 题',true)
+ if(c==='e'){
+ const next=['read','heading','cloze'].find(k=>packs10[k].some(id=>db.first?.[id]===undefined))
+ if(!next)return openLang10([0,1,2,3,4,5].find(i=>!db.lang10?.[i]?.h?.length)??2,true)
+ return b10('go:'+next,{read:'练阅读定位',heading:'练小标题',cloze:'练完形'}[next],true)
+ }
+ return b10('adapt:'+c,'练 3 道变式',true)
+}
+function one10(c){
+ const {l,due,slow,unsure}=meta10(c)
+ const wrong=l.filter(x=>!x.ok), independent=l.filter(x=>x.ok&&!unstable10(x)&&!x.slow)
+ let count={}
+ for(const x of l)if(!x.ok||unstable10(x)||x.slow){const t=bank[x.id].title;count[t]=(count[t]||0)+1}
+ const weak=Object.entries(count).sort((a,b)=>b[1]-a[1]).slice(0,3)
+ return '<p>到期 '+due.length+' 题　·　待提速 '+slow.length+' 题</p><div class="row9">'+next10(c)+(slow.length&&due.length?b10('slow:'+c,'限时提速'):'')+'</div><details><summary>查看失分点 · 已练 '+l.length+' 题</summary><p>按每题最近一次记录。答错 '+wrong.length+'，答对但借助提示、没把握或依据有误 '+unsure+'，答对且未超时、无上述标记 '+independent.length+'。</p><p>'+(weak.length?'优先回看　'+weak.map(([t,n])=>esc(t)+' × '+n).join('　'):'尚无薄弱项记录')+'</p><small>按每题 '+(db.limit6||120)+' 秒作为新作答的提速参考。模考另计。</small></details>'
+}
+function openLang10(i,on=false){let r=db.lang10?.[i];return link('jump:lang/'+i,free10[i][1]+(r?.due&&r.due<=d?' · 待练':r?.h?.length?' ✓':r?.text?' · 续写':''),'btn '+(on?'primary':'outline'))}
+function banner10(){
+ const due=reviewList(db,d).length+due9().length+langDue10().length
+ return '<div class="strip9 start10"><div><b>四科提分</b><p>'+(due?'今天有 '+due+' 项到期复练':'数学、逻辑、写作、英语二 · 按薄弱点选题')+'</p></div>'+nav10('看今天练什么',true)+'</div>'
+}
+function hub10(){
+ migrate9()
+ const [m,l,w,e]=pl().targets,s=db.set6,wr=due9(),words=missed(),items=free10.map((_,i)=>db.lang10?.[i]).filter(x=>x?.h?.length),q=queue9()
+ const pack=(id,t)=>b10('go:'+id,t+' · '+packs10[id].length)
+ const wId=wr[0]?.[0]||rows9().find(([,r])=>r.text||r.h?.length)?.[0]||which()+'-0'
+ const card=(title,goal,desc,body)=>'<section class="paper card9"><div class="bar9"><h2>'+title+'</h2><b class="goal10">目标 '+goal+'</b></div><small>'+desc+'</small>'+body+'</section>'
+ return '<main class="wrap w9 boost10"><div class="bar9"><div class="row9">'+link('home','← 今日学习','btn outline')+'<h1>四科提分</h1></div><div class="row9">'+b10('forecast','分数测算')+link('errors','错题本','btn outline')+'</div>'+'</div>'+
+ (s?'<div class="strip9">当前练习已答 '+s.done.length+' / '+s.ids.length+' 题<div class="row9">'+b6('continue','继续本组',true)+b6('finish','结算本组')+'</div></div>':'')+
+ '<p>先做已到期的题，再练答对但用时偏长的题。没有记录时，从基础题开始。右上角的分数均为目标。</p><div class="cols9">'+
+ card('数学',m+' / 75','目标答对 '+Math.ceil(m/3)+' / 25 题 · 每题 3 分',one10('m')+'<div class="row9">'+pack('conditions','条件充分性')+pack('realM','2015 真题 16–25')+b6('fast','考场快解')+b6('topics:m','30 个专题')+'</div>')+
+ card('逻辑',l+' / 60','至少答对 '+Math.ceil(l/2)+' / 30 题 · 实得 '+Math.ceil(l/2)*2+' 分',one10('l')+'<div class="row9">'+pack('chain','条件串联与归谬')+pack('argument','加强、削弱与假设')+pack('realL','2015 真题 26–30')+b6('topics:l','30 个专题')+'</div>')+
+ card('管综写作',w+' / 65','论效文 30 分 · 论说文 35 分','<p>到期 '+wr.length+' 项　·　已安排 '+q.length+' 项</p><div class="row9">'+open9(wId,wr.length?'独立复写':db.essay9?.[wId]?.text?'继续写作':'今日短答',true)+link('jump:write','选题与记录','btn outline')+'</div><details><summary>按题型练习</summary><div class="row9">'+open9('9000-1','论效文 · 成段')+open9('9001-1','论说文 · 成段')+open9('9000-2','约 600 字')+open9('9001-2','约 700 字')+'</div></details>')+
+ card('英语二',e+' / 100','阅读 40 分 · 新题型 10 分 · 翻译 15 分 · 写作 25 分 · 完形 10 分',one10('e')+'<div class="row9">'+pack('read','阅读找依据')+pack('realE','2015 阅读真题')+pack('heading','小标题')+pack('cloze','完形')+'</div><p>主观题已练 '+items.length+' / 6　·　到期 '+langDue10().length+' 项</p>'+[['小作文',0,4],['大作文',1,5],['翻译',2,3]].map(([x,i,j])=>'<div class="row9"><b>'+x+'</b>'+openLang10(i)+openLang10(j)+'</div>').join('')+'<div class="row9">'+(words.length?b10('words','跨天错词 · '+words.length):'<small>暂无待复习错词</small>')+b10('vocab','回到当日词表')+'</div>')+'</div>'+
+ '<section class="card9 paper"><h2>模考与复盘</h2><div class="row9">'+b6('mock','2015 管综客观题')+b6('stats','数逻耗时')+b6('week','每周一案')+'</div><small>真题按原卷作答。其余新练习为 AI 自编专项题，练习正确率不换算为预测分。主观题按自查结果安排复练。</small></section></main>'
+}
+function adapt10(c){
+ const rank=new Map(),used=new Set()
+ for(const x of missed6().filter(x=>bank[x.id].code===c)){
+ used.add(x.id);const j=topic6(bank[x.id]);if(j==null)continue
+ rank.set(j,(rank.get(j)||0)+(!x.ok?5:unstable10(x)?3:x.slow?2:-1))
+ }
+ const a=c==='m'?[0,1,2,27,3,5]:[5,6,7,8,17,19]
+ const t=[...new Set([...a,...Array.from({length:30},(_,i)=>i)])]
+ const ids=t.sort((j,k)=>(rank.get(k)||0)-(rank.get(j)||0)).map(j=>[c+'x'+j,c+'b'+(30+j),c+'b'+j].find(id=>bank[id]&&!used.has(id)&&!db.errors[id]?.next)).filter(Boolean).slice(0,3)
+ if(!ids.length)return t.map(j=>c+'x'+j).filter(id=>bank[id]&&!db.errors[id]?.next).slice(0,3)
+ return ids
+}
+function word10(){
+ const pool=missed()
+ if(!pool.length){switchRun('');go('boost');return toast('当前错词已清空')}
+ const i=wordQueue10[0]??pool[0],w=pl().words[i]
+ showModal('跨天错词 · 剩 '+pool.length+' 个','<p>'+esc(w[1])+'</p><form id="cross10"><input aria-label="拼写错词" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="拼写英文"><button class="btn primary">核对</button></form><div id="wordResult10"></div><p>答对后移出错词，答错的词排到本轮末尾。保留首次记录。</p>')
+ const input=$('#cross10 input')
+ $('#cross10').onsubmit=e=>{
+ e.preventDefault();if(!input.value.trim()||input.disabled)return
+ input.disabled=true
+ const ok=input.value.trim().toLowerCase()===w[0].toLowerCase()
+ if(ok){delete db.missed[i];for(let r of Object.values(db.practice||{}))if(r.v7?.needs)delete r.v7.needs[i];day7=-1}
+ else{wordQueue10.push(i)}
+ save()
+ $('#wordResult10').innerHTML='<p>'+(ok?'✓ 正确':'再记一次')+'　<b>'+esc(w[0])+'</b></p>'+b10('nextword',missed().length?'下一个':'完成',true)
+ }
+}
+let wordQueue10=[]
+document.addEventListener('click',e=>{
+ const pr=e.target.closest('[data-probe]')
+ if(pr){
+ const [j,k]=pr.dataset.probe.split('-').map(Number),h=ctx6(bank[route()[1]])
+ ;(h.picks??={})[j]=k
+ pr.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===pr));save();return
+ }
+ const btn=e.target.closest('[data-b10]');if(!btn)return
+ const [act,v]=btn.dataset.b10.split(':')
+ if($('#lang10'))return freeAct10(act)
+ if(act==='forecast')return forecast10()
+ if(act==='default')return
+ if(act==='words'){wordQueue10=missed();switchRun('e词汇');return word10()}
+ if(act==='nextword'){wordQueue10.shift();return word10()}
+ if(act==='vocab'){go('home');if(!$('.eng52')){showDone7=true;redraw()}$('.eng52')?.scrollIntoView();return}
+ if(act==='redo')return review(pending10(v).slice(0,3))
+ if(db.set6)return showModal('还有一组练习未完成','<p>先继续或结算当前组，再开始新题，避免覆盖进度。</p>'+group6(b6('continue','继续本组',true)+b6('finish','结算本组')))
+ const ids=act==='adapt'?adapt10(v):act==='slow'?meta10(v).slow.slice(0,3):packs10[v]
+ if(!ids?.length)return toast('本轮已练完，请从专题中选题巩固')
+ start6(ids,act==='slow'?ids.length*(db.limit6||120):0)
+})
+function forecast10(){
+ const [m,l,w,e]=pl().targets,fields=[['数学',25,3,Math.ceil(m/3)],['逻辑',30,2,Math.ceil(l/2)],['论效文',30,1,Math.min(30,Math.round(w*30/65))],['论说文',35,1,w-Math.min(30,Math.round(w*30/65))],['英语小作文',10,1,7],['英语大作文',15,1,9],['阅读理解 A',20,2,12],['新题型',5,2,3],['翻译',15,1,9],['完形填空',20,.5,10]]
+ const total=m+l+w+e
+ showModal('四科分数测算','<p>拖动滑块，看哪一项多拿一题能补上差距。起点是建议组合，可按模考结果调整。主观题分数由你估计。</p><div id="forecast10" aria-live="polite"></div>'+fields.map(([t,n,k,a],i)=>'<label class="slider10"><span>'+t+'</span><b></b><input aria-label="'+t+'" type="range" min="0" max="'+n+'" value="'+(db.score10?.[i]??a)+'"></label>').join('')+b10('default','恢复建议组合'))
+ const update=()=>{
+ const vals=[...modal.querySelectorAll('.slider10 input')].map(el=>+el.value)
+ db.score10=vals;save()
+ const pts=vals.map((v,i)=>{let k=fields[i][2];modal.querySelectorAll('.slider10 b')[i].textContent=(k===1?'':v+' 题 · ')+v*k+' 分';return v*k})
+ let sum=pts.reduce((a,b)=>a+b,0),ma=pts.slice(0,4).reduce((a,b)=>a+b,0)
+ $('#forecast10').innerHTML='<b>'+sum+' / '+total+'　'+(sum>=total?'达到目标':'差 '+(total-sum)+' 分')+'</b><br>管综 '+ma+' / '+(total-e)+'　英语二 '+(sum-ma)+' / '+e
+ }
+ modal.querySelectorAll('.slider10 input').forEach(el=>el.oninput=update)
+ $('[data-b10=default]').onclick=()=>{modal.querySelectorAll('.slider10 input').forEach((el,i)=>el.value=fields[i][3]);update()}
+ update()
+}
+
+modal.addEventListener('close',()=>{if(!modal.open&&$('#cross10')&&route()[0]==='boost'&&run==='e词汇'){switchRun('');render(true)}})
 window.addEventListener('hashchange',syncView)
 window.addEventListener('popstate',syncView)
 render()
