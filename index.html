@@ -15,7 +15,7 @@
 #ww6{width:100%;min-height:110px;display:block;margin:10px 0}
 .ask[data-ink]{touch-action:none;user-select:none;-webkit-user-select:none}
 .ink60{background:#e5d9ff}.ink61{background:#cdeafe}.ink62{background:#ffdfb0}
-</style><title>研习室 · MBA V6.4</title>
+</style><title>研习室 · MBA V6.4.1</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="研习室">
@@ -464,7 +464,6 @@ nav{gap:14px}nav button{font-size:.87rem}nav .ic{display:none}
 @media(max-width:740px){.w9 .cols9,.w9 .pair8{grid-template-columns:100%}.w9 .btn,.strip9 .btn{font-size:14px;padding:8px 11px}.w9 h1{font-size:22px}.strip9{padding:15px}.w9 .row9{gap:6px}}
 </style><style>.start10{margin:14px 0;background:#f0efff}.boost10 .cols9{grid-template-columns:1fr 1fr;align-items:stretch}.boost10 .row9,#lang10 .row9{margin:10px 0}.boost10 .goal10{color:#6548c9;font-size:18px}.boost10 .btn{padding:9px 13px}.boost10 .card9{padding:20px 23px}.boost10 .card9 p{font-size:16px}.boost10 details{margin-top:14px}.probe10{padding:12px;background:#f4f2ff;border-radius:12px;margin:14px 0}.probe10 .btn{min-height:42px;padding:8px 14px;margin-top:6px}.probe10 [aria-pressed=true]{background:#6444cf;color:white}.question .tip8{padding:10px 13px;background:#f2f0ff;border-radius:10px}#lang10 table{border-collapse:collapse;width:100%}#lang10 td{border:1px solid #dbd9ea;padding:8px}#lang10 tr:first-child{background:#f0effc;font-weight:600}#lang10 textarea{font-size:18px;line-height:1.7}#cross10 input{width:100%;margin:12px 0}#wordResult10{margin-top:14px}.boost10 .card9{overflow-wrap:anywhere}
 @media(max-width:800px){.boost10 .cols9{grid-template-columns:100%}.boost10 .card9{padding:16px}.boost10 .btn{font-size:14px;min-height:44px}}
-#forecast10{position:sticky;top:68px;padding:12px;background:#efeafe;color:#4b378d;border-radius:10px;z-index:2;text-align:center}#forecast10 b{font-size:20px}.slider10{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0 0}.slider10 input[type=range]{flex-basis:100%;min-height:34px;width:100%;padding:0;margin:0;accent-color:#6643cb;touch-action:pan-y}.slider10 b{font-size:15px}
 </style></head><body><div id="app"><p style="padding:36px;text-align:center">正在打开研习室… 若长时间停留，请检查浏览器是否启用了 JavaScript。</p></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <noscript>当前预览不支持交互。请将这份 HTML 保存到电脑，用 Chrome、Edge 或 Safari 打开。</noscript><script>
 (()=>{'use strict';
@@ -1454,7 +1453,7 @@ function syncView(){
 function header(p){
  const nav=[['home','home','今日学习'],['errors','err','错题本'],['progress','chart','学习进度']]
  return `<header><div class="wrap top flex">
- <button type="button" class="brand flex" data-action="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk5OGJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3NDFkOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMyIgZmlsbD0idXJsKCNhKSIvPgo8cGF0aCBmaWxsPSIjZGZkYmZmIiBkPSJNOSAxNnExMCAxIDE0IDZ2MTVxLTUtNS0xNC02eiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTI1IDIxbDE0LTd2MTdxLTEwIDItMTQgNnpNMTMgMTJsMjUtMy0xNSAxMHoiLz4KPHBhdGggZmlsbD0iI2NlYzdmZiIgZD0iTTIyIDE2bDE2LTctMTUgMTB6Ii8+Cjwvc3ZnPgo=" width="38" height="38" alt="">研习室<span>MBA V6.4 · 基础篇</span></button>
+ <button type="button" class="brand flex" data-action="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk5OGJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3NDFkOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMyIgZmlsbD0idXJsKCNhKSIvPgo8cGF0aCBmaWxsPSIjZGZkYmZmIiBkPSJNOSAxNnExMCAxIDE0IDZ2MTVxLTUtNS0xNC02eiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTI1IDIxbDE0LTd2MTdxLTEwIDItMTQgNnpNMTMgMTJsMjUtMy0xNSAxMHoiLz4KPHBhdGggZmlsbD0iI2NlYzdmZiIgZD0iTTIyIDE2bDE2LTctMTUgMTB6Ii8+Cjwvc3ZnPgo=" width="38" height="38" alt="">研习室<span>MBA V6.4.1 · 基础篇</span></button>
  <nav>${nav.map(([url,icon,text])=>`<button type="button" data-action="${url}" ${url===p?'class="active" aria-current="page"':''}>${ic(icon)}${text}</button>`).join('')}</nav>
  <button class="profile flex" data-action="profile">
  <span class="avatar">研</span>我的 ${ic('down',15)}</button></div></header>${lost?'<div class="notice">本机存储不可用，请使用允许保存数据的普通浏览窗口。</div>':''}`
@@ -1969,7 +1968,7 @@ function goal53(){
  const p=pl()
  if(!p)return ''
  const [m,l,w,e]=p.targets
- return `<div class="goal53"><div class="school531"><span>${esc(String(p.school||"MBA"))} · 2028 年 12 月</span><small>V6.4</small></div>
+ return `<div class="goal53"><div class="school531"><span>${esc(String(p.school||"MBA"))} · 2028 年 12 月</span><small>V6.4.1</small></div>
  <h2>初试目标 <strong>${m+l+w+e}</strong> / 300 <button type="button" id="break531" aria-label="查看备考节奏与分数拆解">分数拆解 ›</button></h2>
  <div class="parts53"><b>管综 ${m+l+w}</b><span>数学 ${m} · 逻辑 ${l} · 写作 ${w}</span><b>英语二 ${e}</b></div></div>`
 }
@@ -2193,7 +2192,7 @@ function render(keep=false){
    $('.analysis').ontoggle=e=>{if(e.target.open)box.scrollTop+=e.target.getBoundingClientRect().top-box.getBoundingClientRect().top-6}
   }
  }else if($('#status'))$('#status').onchange=e=>{status=e.target.value;render()}
- document.title=(p==='boost'?'四科提分':p==='lang'?'英语二专项':p==='write'?'写作随练':studyMode?nm(q.code)+' · '+(hide6(q)?'独立判断':q.title):p==='errors'?'错题本':p==='progress'?'学习进度':'MBA V6.4')+' | 研习室'
+ document.title=(p==='boost'?'四科提分':p==='lang'?'英语二专项':p==='write'?'写作随练':studyMode?nm(q.code)+' · '+(hide6(q)?'独立判断':q.title):p==='errors'?'错题本':p==='progress'?'学习进度':'MBA V6.4.1')+' | 研习室'
  if(!keep)window.scrollTo(0,0)
 }
 function submit(q,p){
@@ -2797,7 +2796,7 @@ function hub10(){
  const pack=(id,t)=>b10('go:'+id,t+' · '+packs10[id].length)
  const wId=wr[0]?.[0]||rows9().find(([,r])=>r.text||r.h?.length)?.[0]||which()+'-0'
  const card=(title,goal,desc,body)=>'<section class="paper card9"><div class="bar9"><h2>'+title+'</h2><b class="goal10">目标 '+goal+'</b></div><small>'+desc+'</small>'+body+'</section>'
- return '<main class="wrap w9 boost10"><div class="bar9"><div class="row9">'+link('home','← 今日学习','btn outline')+'<h1>四科提分</h1></div><div class="row9">'+b10('forecast','分数测算')+link('errors','错题本','btn outline')+'</div>'+'</div>'+
+ return '<main class="wrap w9 boost10"><div class="bar9"><div class="row9">'+link('home','← 今日学习','btn outline')+'<h1>四科提分</h1></div><div class="row9">'+link('errors','错题本','btn outline')+'</div>'+'</div>'+
  (s?'<div class="strip9">当前练习已答 '+s.done.length+' / '+s.ids.length+' 题<div class="row9">'+b6('continue','继续本组',true)+b6('finish','结算本组')+'</div></div>':'')+
  '<p>先做已到期的题，再练答对但用时偏长的题。没有记录时，从基础题开始。右上角的分数均为目标。</p><div class="cols9">'+
  card('数学',m+' / 75','目标答对 '+Math.ceil(m/3)+' / 25 题 · 每题 3 分',one10('m')+'<div class="row9">'+pack('conditions','条件充分性')+pack('realM','2015 真题 16–25')+b6('fast','考场快解')+b6('topics:m','30 个专题')+'</div>')+
@@ -2845,8 +2844,6 @@ document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-b10]');if(!btn)return
  const [act,v]=btn.dataset.b10.split(':')
  if($('#lang10'))return freeAct10(act)
- if(act==='forecast')return forecast10()
- if(act==='default')return
  if(act==='words'){wordQueue10=missed();switchRun('e词汇');return word10()}
  if(act==='nextword'){wordQueue10.shift();return word10()}
  if(act==='vocab'){go('home');if(!$('.eng52')){showDone7=true;redraw()}$('.eng52')?.scrollIntoView();return}
@@ -2856,21 +2853,6 @@ document.addEventListener('click',e=>{
  if(!ids?.length)return toast('本轮已练完，请从专题中选题巩固')
  start6(ids,act==='slow'?ids.length*(db.limit6||120):0)
 })
-function forecast10(){
- const [m,l,w,e]=pl().targets,fields=[['数学',25,3,Math.ceil(m/3)],['逻辑',30,2,Math.ceil(l/2)],['论效文',30,1,Math.min(30,Math.round(w*30/65))],['论说文',35,1,w-Math.min(30,Math.round(w*30/65))],['英语小作文',10,1,7],['英语大作文',15,1,9],['阅读理解 A',20,2,12],['新题型',5,2,3],['翻译',15,1,9],['完形填空',20,.5,10]]
- const total=m+l+w+e
- showModal('四科分数测算','<p>拖动滑块，看哪一项多拿一题能补上差距。起点是建议组合，可按模考结果调整。主观题分数由你估计。</p><div id="forecast10" aria-live="polite"></div>'+fields.map(([t,n,k,a],i)=>'<label class="slider10"><span>'+t+'</span><b></b><input aria-label="'+t+'" type="range" min="0" max="'+n+'" value="'+(db.score10?.[i]??a)+'"></label>').join('')+b10('default','恢复建议组合'))
- const update=()=>{
- const vals=[...modal.querySelectorAll('.slider10 input')].map(el=>+el.value)
- db.score10=vals;save()
- const pts=vals.map((v,i)=>{let k=fields[i][2];modal.querySelectorAll('.slider10 b')[i].textContent=(k===1?'':v+' 题 · ')+v*k+' 分';return v*k})
- let sum=pts.reduce((a,b)=>a+b,0),ma=pts.slice(0,4).reduce((a,b)=>a+b,0)
- $('#forecast10').innerHTML='<b>'+sum+' / '+total+'　'+(sum>=total?'达到目标':'差 '+(total-sum)+' 分')+'</b><br>管综 '+ma+' / '+(total-e)+'　英语二 '+(sum-ma)+' / '+e
- }
- modal.querySelectorAll('.slider10 input').forEach(el=>el.oninput=update)
- $('[data-b10=default]').onclick=()=>{modal.querySelectorAll('.slider10 input').forEach((el,i)=>el.value=fields[i][3]);update()}
- update()
-}
 
 modal.addEventListener('close',()=>{if(!modal.open&&$('#cross10')&&route()[0]==='boost'&&run==='e词汇'){switchRun('');render(true)}})
 window.addEventListener('hashchange',syncView)
